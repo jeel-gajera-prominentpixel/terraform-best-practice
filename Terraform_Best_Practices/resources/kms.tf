@@ -1,6 +1,6 @@
 module "kms" {
-  source  = "terraform-aws-modules/kms/aws"
-  version = "4.0.0"
+  source  = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-kms.git?ref=v4.0.0"
+
 
   tags = local.tags
   create = true

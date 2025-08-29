@@ -1,6 +1,5 @@
 module "lambda" {
-  source  = "terraform-aws-modules/lambda/aws"
-  version = "8.1.0"
+  source  = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-lambda.git?ref=v8.1.0"
 
   function_name = "${var.prefix_company}-lmda-${var.lambda_name}-${local.prefix_region_map[var.region]}-${var.env}"
   handler       = var.lambda_handler
