@@ -1,4 +1,4 @@
-module "s3-bucket" {
+module "s3_bucket" {
  source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-s3-bucket.git?ref=v5.7.0"
 
   create_bucket = false
@@ -17,11 +17,12 @@ module "s3-bucket" {
   }
 
   lifecycle_rule = local.lifecycle_rule_s3
+  
 
   
 }
 
-module "s3-bucket-core" {
+module "s3_bucket_core" {
   source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-s3-bucket.git?ref=v5.7.0"
 
 

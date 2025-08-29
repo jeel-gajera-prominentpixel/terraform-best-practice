@@ -82,7 +82,16 @@ locals {
     }
   }
 
-  
+  my_bucket_name     = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}"
+  my_bucket_arn      = "arn:aws:s3:::${local.my_bucket_name}"
+  core_bucket_name   = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}-core"
+  core_bucket_arn    = "arn:aws:s3:::${local.core_bucket_name}"
 
   sns_topic_arn="arn:aws:sns:us-east-1:075617907030:MyTopic"
+
+  s3_static_website_hosting_domain="tbp-s3-terraform-state-use1-dev.s3-website-us-east-1.amazonaws.com"
+  
+  bucket_arn = "arn:aws:s3:::tbp-s3-terraform-state-use1-dev"
+  bucket_name="tbp-s3-terraform-state-use1-dev"
+
 }

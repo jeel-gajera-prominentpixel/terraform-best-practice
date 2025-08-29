@@ -85,13 +85,13 @@ variable "s3_block_public_acls_false" {
 variable "lambda_name" {
   type        = string
   description = "Lambda name"
-  default     = "public-module-lambda"
+  default     = "public-lambda"
 }
 
 variable "lambda_handler" {
   type        = string
   description = "Lambda handler name"
-  default     = "lambda_function.lambda_handler"
+  default     = "lambda_sns_notification.lambda_handler"
 }
 
 ### kms ###
@@ -152,4 +152,29 @@ variable "kms_key_alias" {
   type = list
   description = "KMS key alias"
   default = ["alias/kms-key-module"]
+}
+
+### cloudfront ###
+
+variable "comment" {
+  description = "Any comments you want to include about the distribution."
+  type        = string
+  default     = "CDN for static website"
+}
+
+variable "default_root_object" {
+  description = "The object served when the root URL is requested"
+  type = string
+  default="index.html"
+}
+
+variable "cloudfront_s3_origin_id" {
+  description = "A unique identifier of s3 bucket used in cache"
+  type = string
+  default="static-origin-id"
+}
+
+variable "bucket_arn_lambda_trigger" {
+  default = "tbp-s3-terraform-state-use1-dev"
+  description = "S3 bucket name which triggers the lambda function."
 }

@@ -1,0 +1,1 @@
+{"filename": "builds/bb9e7ca7e2a35c2d43e7dbe828f918cbb8718b93d50acd9add9db3af7e53ec0c.zip", "runtime": "python3.11", "artifacts_dir": "builds", "build_plan": [[["zip", "./lambda_code", null]]]}

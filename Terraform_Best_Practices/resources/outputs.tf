@@ -1,15 +1,28 @@
-output "bucket-arn" {
-  value = module.s3-bucket.s3_bucket_arn
-}
 output "bucket-id" {
-  value = module.s3-bucket.s3_bucket_id
+  value = local.my_bucket_name
+}
+
+output "bucket-arn" {
+  value = local.my_bucket_arn
 }
 
 
+
+output "core-bucket-id" {
+  value = local.core_bucket_name
+}
 
 output "core-bucket-arn" {
-  value = module.s3-bucket-core.s3_bucket_arn
+  value = local.core_bucket_arn
 }
-output "core-bucket-id" {
-  value = module.s3-bucket-core.s3_bucket_id
+
+
+output "lambda_function_name" {
+  description = "Name of the Lambda function"
+  value       = module.lambda_function.lambda_function_name
+}
+ 
+output "lambda_function_arn" {
+  description = "ARN of the Lambda function"
+  value       = module.lambda_function.lambda_function_arn
 }
