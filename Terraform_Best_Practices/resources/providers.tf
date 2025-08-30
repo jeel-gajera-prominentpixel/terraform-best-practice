@@ -9,5 +9,6 @@ terraform {
     key    = "us-east-1/terraform-best-practice/terraform.tfstate"
     region = "us-east-1"
     encrypt = true
+    dynamodb_table = "tbp-dyndb-tf-state-use1-dev"
   }
 }

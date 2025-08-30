@@ -178,3 +178,74 @@ variable "bucket_arn_lambda_trigger" {
   default = "tbp-s3-terraform-state-use1-dev"
   description = "S3 bucket name which triggers the lambda function."
 }
+
+### apigateway_v2 ###
+
+variable "apigv2_name" {
+  type = string
+  description = "Api Gateway V2 name."
+  default = "terraform-apigv2-module"
+}
+
+variable "apigv2_description" {
+  type = string
+  description = "Api Gateway V2 description."
+  default = "My awesome HTTP API Gateway"
+}
+variable "apigv2_protocol_type" {
+  type = string
+  description = "Protocol type of Api Gateway V2."
+  default = "HTTP"
+}
+
+variable "apigv2_ip_type" {
+  type = string
+  description = "IP type of Api Gateway V2."
+  default = "ipv4"
+}
+
+variable "apigv2_stage_name" {
+  type = string
+  description = "Stage name of Api Gateway V2."
+  default = "$default"
+}
+variable "apigv2_integration_type" {
+  type = string
+  description = "integration type of Api Gateway V2."
+  default = "HTTP_PROXY"
+}
+
+### iam_policy ###
+
+variable "iam_policy_name" {
+  type = string
+  description ="Name of IAM policy."
+  default = "S3_list"
+}
+
+variable "iam_policy_description" {
+  type = string
+  description ="Description of IAM policy."
+  default = "Allow list all buckets and its objects."
+}
+
+### iam_role ###
+
+variable "iam_role_name" {
+  type = string
+  description ="Name of IAM role."
+  default = "s3_service_role"
+}
+
+variable "iam_role_description" {
+  type = string
+  description ="Description of IAM role."
+  default = "A service role for s3."
+}
+
+### DyanmoDB ###
+
+variable "dynamodb_name" {
+  type = string
+  default = "dynamodb-terraform"
+}
