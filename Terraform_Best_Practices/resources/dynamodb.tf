@@ -1,24 +1,14 @@
 module "dynamodb_table" {
-  source  = "terraform-aws-modules/dynamodb-table/aws"
-  version = "3.3.0"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-dynamodb-table.git?ref=v3.3.0"
 
   name = "${var.prefix_company}-dyndb-${var.dynamodb_name}-${local.prefix_region_map[var.region]}-${var.env}"
 
-  hash_key  = "project_id"
-  range_key = "task_id"
+  hash_key  = var.dynamodb_hash_key
+  range_key = var.dynamodb_range_key
 
-  attributes = [
-    {
-      name = "project_id"
-      type = "S"
-    },
-    {
-      name = "task_id"
-      type = "S"
-    }
-  ]
-  ttl_enabled        = true
-  ttl_attribute_name = "expiration_ts"
+  attributes         = var.dynamodb_table_attributes
+  ttl_enabled        = var.dynamodb_enable_ttl
+  ttl_attribute_name = var.dynamodb_ttl_attribute_name
 
   tags = local.tags
 }

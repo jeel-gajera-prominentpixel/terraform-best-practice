@@ -69,15 +69,15 @@ variable "bucket_versioning" {
 }
 
 variable "s3_block_public_acls_true" {
-  type = bool
+  type        = bool
   description = "Deny public access to s3 bucket"
-  default = true
+  default     = true
 }
 
 variable "s3_block_public_acls_false" {
-  type = bool
+  type        = bool
   description = "Allow public access to s3 bucket"
-  default = false
+  default     = false
 }
 
 ### lambda ###
@@ -97,9 +97,9 @@ variable "lambda_handler" {
 ### kms ###
 
 variable "key_retention_in_days" {
-  type = number
+  type        = number
   description = "After this many days the key will be deleted"
-  default = 7
+  default     = 7
 }
 
 variable "enable_key_rotation" {
@@ -109,9 +109,9 @@ variable "enable_key_rotation" {
 }
 
 variable "kms_key_description" {
-  type = string
+  type        = string
   description = "kms key description"
-  default = "This KMS key is created with terraform public module."
+  default     = "This KMS key is created with terraform public module."
 }
 variable "is_enabled" {
   description = "Specifies whether the key is enabled. Defaults to `true`"
@@ -149,9 +149,9 @@ variable "key_service_users" {
 }
 
 variable "kms_key_alias" {
-  type = list
+  type        = list(any)
   description = "KMS key alias"
-  default = ["alias/kms-key-module"]
+  default     = ["alias/kms-key-module"]
 }
 
 ### cloudfront ###
@@ -164,88 +164,152 @@ variable "comment" {
 
 variable "default_root_object" {
   description = "The object served when the root URL is requested"
-  type = string
-  default="index.html"
+  type        = string
+  default     = "index.html"
 }
 
 variable "cloudfront_s3_origin_id" {
   description = "A unique identifier of s3 bucket used in cache"
-  type = string
-  default="static-origin-id"
+  type        = string
+  default     = "static-origin-id"
 }
 
 variable "bucket_arn_lambda_trigger" {
-  default = "tbp-s3-terraform-state-use1-dev"
+  default     = "tbp-s3-terraform-state-use1-dev"
   description = "S3 bucket name which triggers the lambda function."
 }
 
 ### apigateway_v2 ###
 
 variable "apigv2_name" {
-  type = string
+  type        = string
   description = "Api Gateway V2 name."
-  default = "terraform-apigv2-module"
+  default     = "terraform-apigv2-module"
 }
 
 variable "apigv2_description" {
-  type = string
+  type        = string
   description = "Api Gateway V2 description."
-  default = "My awesome HTTP API Gateway"
+  default     = "My awesome HTTP API Gateway"
 }
 variable "apigv2_protocol_type" {
-  type = string
+  type        = string
   description = "Protocol type of Api Gateway V2."
-  default = "HTTP"
+  default     = "HTTP"
 }
 
 variable "apigv2_ip_type" {
-  type = string
+  type        = string
   description = "IP type of Api Gateway V2."
-  default = "ipv4"
+  default     = "ipv4"
 }
 
 variable "apigv2_stage_name" {
-  type = string
+  type        = string
   description = "Stage name of Api Gateway V2."
-  default = "$default"
+  default     = "$default"
 }
 variable "apigv2_integration_type" {
-  type = string
+  type        = string
   description = "integration type of Api Gateway V2."
-  default = "HTTP_PROXY"
+  default     = "HTTP_PROXY"
 }
 
 ### iam_policy ###
 
 variable "iam_policy_name" {
-  type = string
-  description ="Name of IAM policy."
-  default = "S3_list"
+  type        = string
+  description = "Name of IAM policy."
+  default     = "S3_list"
 }
 
 variable "iam_policy_description" {
-  type = string
-  description ="Description of IAM policy."
-  default = "Allow list all buckets and its objects."
+  type        = string
+  description = "Description of IAM policy."
+  default     = "Allow list all buckets and its objects."
 }
 
 ### iam_role ###
 
 variable "iam_role_name" {
-  type = string
-  description ="Name of IAM role."
-  default = "s3_service_role"
+  type        = string
+  description = "Name of IAM role."
+  default     = "s3_service_role"
 }
 
 variable "iam_role_description" {
-  type = string
-  description ="Description of IAM role."
-  default = "A service role for s3."
+  type        = string
+  description = "Description of IAM role."
+  default     = "A service role for s3."
 }
 
 ### DyanmoDB ###
 
 variable "dynamodb_name" {
-  type = string
+  type    = string
   default = "dynamodb-terraform"
+}
+
+variable "dynamodb_hash_key" {
+  description = "The hash key (partition key) for the table"
+  type        = string
+  default     = "project_id"
+}
+
+variable "dynamodb_range_key" {
+  description = "The range key (sort key) for the table"
+  type        = string
+  default     = "task_id"
+}
+
+variable "dynamodb_table_attributes" {
+  description = "List of attribute definitions for the DynamoDB table"
+  type = list(object({
+    name = string
+    type = string
+  }))
+  default = [{
+    name = "project_id"
+    type = "S"
+    },
+    {
+      name = "task_id"
+      type = "S"
+  }]
+}
+
+variable "dynamodb_enable_ttl" {
+  type    = bool
+  default = true
+}
+
+variable "dynamodb_ttl_attribute_name" {
+  type    = string
+  default = "expiration_ts"
+}
+
+### sns ###
+
+variable "sns_display_name" {
+  type        = string
+  description = "The display name for the SNS topic"
+  default     = "terraform_sns"
+}
+
+variable "sns_enable_default_topic_policy" {
+  type        = bool
+  description = "Specifies whether to enable the default topic policy."
+  default     = true
+}
+
+variable "sns_subscription_protocol" {
+  type        = string
+  description = "SNS subscription protocol."
+  default     = "email"
+}
+
+variable "sns_subscription_email_endpoint" {
+  type        = string
+  description = "SNS subscription email endpoint."
+  default     = "jeel.gajera@prominentpixel.com"
 }

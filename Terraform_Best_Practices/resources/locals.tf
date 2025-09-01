@@ -70,11 +70,11 @@ locals {
         storage_class = var.s3_storage_class["GLACIER"].storage_class
       }
     ]
-  expiration = 90
+    expiration = 90
   }
-  
 
-  sse_rule={
+
+  sse_rule = {
     rule = {
       apply_server_side_encryption_by_default = {
         sse_algorithm = "AES256"
@@ -82,18 +82,18 @@ locals {
     }
   }
 
-  my_bucket_name     = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}"
-  my_bucket_arn      = "arn:aws:s3:::${local.my_bucket_name}"
-  core_bucket_name   = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}-core"
-  core_bucket_arn    = "arn:aws:s3:::${local.core_bucket_name}"
+  my_bucket_name   = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}"
+  my_bucket_arn    = "arn:aws:s3:::${local.my_bucket_name}"
+  core_bucket_name = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}-core"
+  core_bucket_arn  = "arn:aws:s3:::${local.core_bucket_name}"
 
-  sns_topic_arn="arn:aws:sns:us-east-1:075617907030:MyTopic"
+  sns_topic_arn = "arn:aws:sns:us-east-1:075617907030:MyTopic"
 
-  s3_static_website_hosting_domain="${local.my_bucket_name}.s3-website-us-east-1.amazonaws.com"
-  
-  bucket_arn = "arn:aws:s3:::${local.my_bucket_name}"
-  bucket_name="${local.my_bucket_name}"
+  s3_static_website_hosting_domain = "${local.my_bucket_name}.s3-website-us-east-1.amazonaws.com"
 
-  apigv2_domain_name="https://dk7w46vds8n29.cloudfront.net"
+  bucket_arn  = "arn:aws:s3:::${local.my_bucket_name}"
+  bucket_name = local.my_bucket_name
+
+  apigv2_domain_name = "https://dk7w46vds8n29.cloudfront.net"
 
 }

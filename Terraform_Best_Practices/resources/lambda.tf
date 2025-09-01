@@ -1,5 +1,5 @@
 module "lambda_function" {
-  source  = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-lambda.git?ref=v8.1.0"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-lambda.git?ref=v8.1.0"
 
   function_name = "${var.prefix_company}-lmda-${var.lambda_name}-${local.prefix_region_map[var.region]}-${var.env}"
   handler       = var.lambda_handler
@@ -13,7 +13,7 @@ module "lambda_function" {
 
   destination_on_success = local.sns_topic_arn
 
-   attach_policy_statements = true
+  attach_policy_statements = true
   policy_statements = {
     sns_publish = {
       effect    = "Allow"
@@ -27,8 +27,8 @@ module "lambda_function" {
     }
   }
 
-  environment_variables={
-    SNS_TOPIC_ARN=local.sns_topic_arn
+  environment_variables = {
+    SNS_TOPIC_ARN = local.sns_topic_arn
   }
 
   allowed_triggers = {
@@ -37,8 +37,8 @@ module "lambda_function" {
       source_arn = "arn:aws:s3:::${var.bucket_arn_lambda_trigger}"
     }
   }
-  
-    
+
+
 }
 
 

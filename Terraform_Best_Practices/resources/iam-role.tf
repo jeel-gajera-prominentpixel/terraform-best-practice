@@ -1,9 +1,9 @@
 module "iam_role" {
-    source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-iam.git//modules/iam-role?ref=v6.2.1"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-iam.git//modules/iam-role?ref=v6.2.1"
 
   name = "${var.prefix_company}-iam-${var.iam_policy_name}-${var.iam_role_name}-${local.prefix_region_map[var.region]}-${var.env}"
 
-    use_name_prefix = false
+  use_name_prefix = false
 
   policies = {
     s3_list_only = module.iam_policy.arn
