@@ -1,11 +1,16 @@
 output "bucket_id" {
   description = "Name of the S3 bucket."
-  value       = local.my_bucket_name
+  value       = local.website_bucket_name
 }
 
 output "bucket_arn" {
   description = "ARN of the S3 bucket."
-  value       = local.my_bucket_arn
+  value       = local.website_bucket_arn
+}
+
+output "static_website_url" {
+  description = "Url of the S3 bucket static website."
+  value       = local.s3_static_website_hosting_domain
 }
 
 output "core_bucket_id" {
@@ -93,4 +98,6 @@ output "sns_subscription_endpoint" {
   description = "ARN of the SNS topic subscription endpoint."
   value       = module.sns.subscriptions["email"]["endpoint"]
 }
+
+
 
