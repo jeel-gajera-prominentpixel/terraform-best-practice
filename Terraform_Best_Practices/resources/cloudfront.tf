@@ -1,5 +1,5 @@
 module "cloudfront" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-cloudfront.git?ref=v5.0.0"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-cloudfront?ref=main"
 
   tags = local.tags
 

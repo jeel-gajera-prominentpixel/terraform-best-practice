@@ -1,5 +1,5 @@
 module "sns" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-sns.git?ref=v6.2.0"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-sns?ref=main"
 
   display_name = var.sns_display_name
   name         = "${var.prefix_company}-sns-${var.sns_display_name}-${local.prefix_region_map[var.region]}-${var.env}"

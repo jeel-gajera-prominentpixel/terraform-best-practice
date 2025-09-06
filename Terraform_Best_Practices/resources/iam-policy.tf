@@ -1,11 +1,11 @@
 module "iam_policy" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-aws-iam.git//modules/iam-policy?ref=v6.2.1"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-iam//modules/iam-policy?ref=main"
 
 
   name = "${var.prefix_company}-iam-${var.iam_policy_name}-${local.prefix_region_map[var.region]}-${var.env}"
 
   description = var.iam_policy_description
-  policy      = file("${path.module}/aws_iam_policies/s3_list_only.json")
+  policy      = data.aws_iam_policy_document.s3_list_policy.json
 
   tags = local.tags
 }
