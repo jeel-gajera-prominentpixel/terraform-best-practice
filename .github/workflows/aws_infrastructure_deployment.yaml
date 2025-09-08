@@ -1,9 +1,8 @@
-name : 'Terraform Pipeline'
+name : 'Terraform Beginner Freindly Pipeline'
 
 on:
   workflow_dispatch:
-    input:
-      inputs:
+    inputs:
       action:
         description: 'Choose action: deploy'
         required: true
@@ -20,10 +19,9 @@ env:
 jobs:
   terraform:
     name: Terraform Plan and Apply
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v4
       
@@ -42,19 +40,13 @@ jobs:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ env.AWS_REGION }}
-      
-      # - name: Setup Terraform
-      #   uses: hashicorp/setup-terraform@v3
-      #   with:
-      #     terraform_version: 1.12.2
-
 
       - name: Terraform Init
         run: terraform init -reconfigure -input=false
         working-directory: ${{ env.WORKING_DIRECTORY }}
  
       - name: Terraform Plan
-        run: terraform plan -var-file="${{ env.TFVARS_FILE }}"
+        run: terraform plan -var-file="${{ env.TFVARS_FILE }}""
         working-directory: ${{ env.WORKING_DIRECTORY }}
  
       - name: Terraform Apply
