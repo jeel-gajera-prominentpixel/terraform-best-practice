@@ -24,6 +24,6 @@ data "aws_iam_policy_document" "s3_list_policy" {
       "s3:ListBucket",
     ]
 
-    resources = ["*"] 
+    resources = ["*"]
   }
 }
