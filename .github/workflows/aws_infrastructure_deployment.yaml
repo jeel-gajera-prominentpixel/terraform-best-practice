@@ -4,17 +4,21 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'Choose action: deploy'
+        description: 'Choose action: plan, plan-apply, destroy'
         required: true
-        default: 'deploy'
+        default: 'plan'
         type: choice
         options:
-          - deploy
+          - plan
+          - plan-apply
+          - destroy
 
 env:
   AWS_REGION: us-east-1
   WORKING_DIRECTORY: resources
   TFVARS_FILE: "../environment/intern/us-east-1/dev/input.tfvars"
+  BACKEND_FILE: "../environment/intern/us-east-1/dev/backend.tfvars"
+
 
 jobs:
   terraform:
@@ -42,13 +46,20 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Terraform Init
-        run: terraform init -reconfigure -input=false
+        run: terraform init -reconfigure -input=false -backend-config="${{ env.BACKEND_FILE }}
         working-directory: ${{ env.WORKING_DIRECTORY }}
  
       - name: Terraform Plan
-        run: terraform plan -var-file="${{ env.TFVARS_FILE }}"
+        if: ${{ github.event.inputs.action == 'plan' || github.event.inputs.action == 'plan-apply' }}
+        run: terraform plan -var-file="${{ env.TFVARS_FILE }}" -out=tfplan
         working-directory: ${{ env.WORKING_DIRECTORY }}
- 
-      - name: Terraform Apply
-        run: terraform apply -auto-approve -var-file="${{ env.TFVARS_FILE }}"
+    
+      - name: Terraform Apply (immediate after plan)
+        if: ${{ github.event.inputs.action == 'plan-apply' }}
+        run: terraform apply -auto-approve tfplan
+        working-directory: ${{ env.WORKING_DIRECTORY }}
+
+      - name: Terraform Destroy
+        if: ${{ github.event.inputs.action == 'destroy' }}
+        run: terraform destroy -auto-approve -var-file="${{ env.TFVARS_FILE }}"
         working-directory: ${{ env.WORKING_DIRECTORY }}
