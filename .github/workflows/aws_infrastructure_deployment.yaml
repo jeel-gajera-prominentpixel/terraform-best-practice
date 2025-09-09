@@ -46,7 +46,7 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Terraform Init
-        run: terraform init -reconfigure -input=false -backend-config="${{ env.BACKEND_FILE }}
+        run: terraform init -reconfigure -input=false -backend-config="${{ env.BACKEND_FILE }}"
         working-directory: ${{ env.WORKING_DIRECTORY }}
  
       - name: Terraform Plan
