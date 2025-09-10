@@ -1,10 +1,15 @@
 provider "aws" {
-  region = var.region
-  /*  profile = "jeel_gajera" */
-  access_key = "AKIAXJKFZH5UT4DZDJ76"
-  secret_key = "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"
+  region  = var.region
+  profile = "jeel"
+
 }
 
-terraform {
-  backend "s3" {}
-}
+# terraform {
+#   backend "s3" {
+#     bucket       = "jg-s3-terraform-state-use1-dev-core"
+#     key          = "us-east-1/terraform-best-practice/terraform.tfstate"
+#     region       = "us-east-1"
+#     # use_lockfile = true
+#     encrypt      = true
+#   }
+# }

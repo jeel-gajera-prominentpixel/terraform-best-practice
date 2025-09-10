@@ -84,7 +84,8 @@ locals {
 
   website_bucket_name = module.s3_bucket.s3_bucket_id
   website_bucket_arn  = module.s3_bucket.s3_bucket_arn
-  
+  core_bucket_name    = data.aws_s3_bucket.core_s3_bucket.bucket
+  core_bucket_arn     = data.aws_s3_bucket.core_s3_bucket.arn
 
   sns_topic_arn = module.sns.topic_arn
 

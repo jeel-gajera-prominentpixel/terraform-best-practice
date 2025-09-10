@@ -33,6 +33,11 @@ variable "repo_url" {
 
 ### s3 ###
 
+variable "core_bucket_versioning" {
+  type        = bool
+  description = "core s3 bucket versioning"
+  default     = true
+}
 
 variable "bucket_name" {
   type        = string
