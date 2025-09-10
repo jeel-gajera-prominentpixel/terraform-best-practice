@@ -1,5 +1,5 @@
 data "aws_s3_bucket" "website_s3" {
-  bucket = module.s3_bucket.bucket
+  bucket = module.s3_bucket.bucket_id
 }
 
 data "aws_sns_topic" "sns_topic" {
