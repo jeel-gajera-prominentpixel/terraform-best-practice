@@ -1,7 +1,7 @@
 module "s3_bucket" {
   source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-s3-bucket?ref=main"
 
-  create_bucket = true
+  create_bucket = false
   bucket        = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}"
   acl           = null
 
@@ -22,24 +22,6 @@ module "s3_bucket" {
 
 }
 
-module "s3_bucket_core" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-s3-bucket?ref=main"
 
-
-  create_bucket = true
-  bucket        = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}-core"
-  acl           = null
-
-  block_public_acls = var.s3_block_public_acls_true
-  tags              = local.tags
-
-
-  server_side_encryption_configuration = local.sse_rule
-
-  versioning = {
-    enabled = var.core_bucket_versioning
-  }
-
-}
 
 

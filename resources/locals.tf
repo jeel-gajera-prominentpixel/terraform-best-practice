@@ -84,12 +84,12 @@ locals {
 
   website_bucket_name = module.s3_bucket.s3_bucket_id
   website_bucket_arn  = module.s3_bucket.s3_bucket_arn
-  core_bucket_name    = data.aws_s3_bucket.core_s3_bucket.bucket
-  core_bucket_arn     = data.aws_s3_bucket.core_s3_bucket.arn
+
 
   sns_topic_arn = module.sns.topic_arn
 
-  s3_static_website_hosting_domain = "${local.website_bucket_name}.${data.aws_s3_bucket.website_s3.website_domain}"
+  s3_static_website_hosting_domain = "${local.website_bucket_name}.${module.s3_bucket.s3_bucket_website_domain}"
+
 
   apigv2_domain_name = "https://${data.aws_cloudfront_distribution.website_s3_cdn.domain_name}"
 
