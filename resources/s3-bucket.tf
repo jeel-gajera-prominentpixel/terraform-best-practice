@@ -6,6 +6,9 @@ module "s3_bucket" {
   acl           = null
 
   block_public_acls = var.s3_block_public_acls_false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
   tags              = local.tags
 
   website = local.website
