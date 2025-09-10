@@ -1,6 +1,6 @@
 region         = "us-east-1"
 env            = "dev"
-account_number = "075617907030"
-prefix_company = "tbp"
-company        = "TerraformBestPractice"
+account_number = "501046919017"
+prefix_company = "jg"
+company        = "JeelGajera"
 

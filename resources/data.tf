@@ -1,14 +1,11 @@
 data "aws_s3_bucket" "website_s3" {
-  bucket = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}"
+  bucket = module.s3_bucket.bucket
 }
 
-data "aws_sns_topic" "MyTopic" {
-  name = "MyTopic"
+data "aws_sns_topic" "sns_topic" {
+  name = module.sns.topic_name
 }
 
-data "aws_s3_bucket" "core_s3_bucket" {
-  bucket = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}-core"
-}
 
 data "aws_cloudfront_distribution" "website_s3" {
   id = module.cloudfront.cloudfront_distribution_id

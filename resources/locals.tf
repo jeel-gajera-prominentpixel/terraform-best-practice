@@ -84,10 +84,9 @@ locals {
 
   website_bucket_name = data.aws_s3_bucket.website_s3.bucket
   website_bucket_arn  = data.aws_s3_bucket.website_s3.arn
-  core_bucket_name    = data.aws_s3_bucket.core_s3_bucket.bucket
-  core_bucket_arn     = data.aws_s3_bucket.core_s3_bucket.arn
+  
 
-  sns_topic_arn = data.aws_sns_topic.MyTopic.arn
+  sns_topic_arn = module.sns.topic_arn
 
   s3_static_website_hosting_domain = "${local.website_bucket_name}.${data.aws_s3_bucket.website_s3.website_domain}"
 

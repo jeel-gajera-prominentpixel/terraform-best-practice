@@ -39,12 +39,6 @@ variable "bucket_name" {
   default     = "terraform-state"
 }
 
-variable "core_bucket_versioning" {
-  type        = bool
-  description = "core s3 bucket versioning"
-  default     = true
-}
-
 variable "s3_storage_class" {
   type = map(object({
     days          = number

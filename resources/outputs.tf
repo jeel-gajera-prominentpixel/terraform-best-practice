@@ -13,15 +13,7 @@ output "static_website_url" {
   value       = local.s3_static_website_hosting_domain
 }
 
-output "core_bucket_id" {
-  description = "Name of the core S3 bucket."
-  value       = local.core_bucket_name
-}
 
-output "core_bucket_arn" {
-  description = "ARN of the core S3 bucket."
-  value       = local.core_bucket_arn
-}
 
 output "kms_key_id" {
   description = "ID of the KMS key used for encryption."
