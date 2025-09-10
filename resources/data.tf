@@ -7,7 +7,7 @@ data "aws_sns_topic" "sns_topic" {
 }
 
 
-data "aws_cloudfront_distribution" "website_s3" {
+data "aws_cloudfront_distribution" "website_s3_cdn" {
   id = module.cloudfront.cloudfront_distribution_id
 }
 
