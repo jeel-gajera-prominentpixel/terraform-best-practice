@@ -1,4 +1,6 @@
 name: Terraform Pipeline
+permissions:
+  contents: read
 
 on:
   workflow_dispatch:
@@ -13,10 +15,6 @@ on:
           - plan-apply
           - destroy
 
-permissions:
-  id-token: write
-  contents: read
-  pull-requests: write
 
 
 jobs:
@@ -31,6 +29,5 @@ jobs:
       action: ${{ github.event.inputs.action }}
       
     secrets: inherit
-    permissions:
-      contents: read
+    
       
