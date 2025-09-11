@@ -18,14 +18,6 @@ on:
           - destroy
 
 jobs:
-   name: Checkout
-    runs-on: ubuntu-22.04
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-
   deploy:
     name: Terraform Plan and Apply
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
