@@ -22,7 +22,7 @@ env:
 jobs:
   deploy:
     name: Terraform Plan and Apply
-    uses: jeel-gajera-prominentpixel/terraform-shared-pipeline/.github/workflows/aws_infrastructure_deploy.yml@main
+    uses: jeel-gajera-prominentpixel/terraform-shared-pipeline/.github/workflows/aws_infrastructure_deployment.yml@main
     with:
       WORKING_DIRECTORY: ${{ env.WORKING_DIRECTORY }}
       ENVIRONMENTS_CONFIG_DIR: ${{ env.TFVARS_FILE }}
