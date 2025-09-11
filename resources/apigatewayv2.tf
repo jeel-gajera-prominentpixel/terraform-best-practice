@@ -34,4 +34,5 @@ module "api_gateway_v2" {
   deploy_stage = true
 
   tags = local.tags
+  depends_on = [ module.cloudfront ]
 }

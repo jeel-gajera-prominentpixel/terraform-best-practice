@@ -45,5 +45,5 @@ module "cloudfront" {
     default_ttl = 3600
     max_ttl     = 86400
   }
-
+depends_on = [ module.s3_bucket ]
 }

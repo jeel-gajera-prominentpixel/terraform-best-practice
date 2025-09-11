@@ -1,7 +1,6 @@
 module "s3_bucket" {
   source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-s3-bucket?ref=main"
 
-  create_bucket = false
   bucket        = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}"
   acl           = null
 
