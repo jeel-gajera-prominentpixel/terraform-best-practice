@@ -18,7 +18,7 @@ module "s3_bucket" {
     enabled = var.bucket_versioning
   }
 
-
+  force_destroy = true
 }
 
 
