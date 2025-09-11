@@ -20,7 +20,7 @@ on:
 jobs:
   deploy:
     name: Terraform Plan and Apply
-    uses: jeel-gajera-prominentpixel/terraform-shared-pipeline/.github/workflows/aws_infrastructure_deployment.yml@main
+   uses: jeel-gajera-prominentpixel/terraform-shared-pipeline/.github/workflows/aws_infrastructure_deployment.yml@main
     with:
       WORKING_DIRECTORY: resources
       ENVIRONMENTS_CONFIG_DIR: environment/intern/us-east-1/dev/input.tfvars
