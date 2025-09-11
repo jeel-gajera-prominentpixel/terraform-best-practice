@@ -1,5 +1,5 @@
 # .github/workflows/aws_infra_deployment.yml
-name: Terraform Pipeline
+name: Terraform infra deployment
 
 permissions:
   contents: read
