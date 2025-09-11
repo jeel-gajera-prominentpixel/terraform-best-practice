@@ -91,4 +91,6 @@ output "sns_subscription_endpoint" {
 }
 
 
-
+output "api_domain_module" {
+  value = module.cloudfront.cloudfront_distribution_domain_name
+}

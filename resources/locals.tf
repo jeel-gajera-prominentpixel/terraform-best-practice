@@ -91,6 +91,7 @@ locals {
   s3_static_website_hosting_domain = "${module.s3_bucket.s3_bucket_website_endpoint}"
 
 
-  apigv2_domain_name = "https://${data.aws_cloudfront_distribution.website_s3_cdn.domain_name}"
+  apigv2_domain_name = "https://${module.cloudfront.cloudfront_distribution_domain_name}"
+
 
 }
