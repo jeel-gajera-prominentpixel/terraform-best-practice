@@ -14,20 +14,20 @@ on:
           - destroy
 
 env:
-  AWS_REGION: us-east-1
+  AWS_REGION: 
   WORKING_DIRECTORY: resources
-  TFVARS_FILE: "../environment/intern/us-east-1/dev/input.tfvars"
-  BACKEND_FILE: "../environment/intern/us-east-1/dev/backend.tfvars"
+  TFVARS_FILE: 
+  BACKEND_FILE: 
 
 jobs:
   deploy:
     name: Terraform Plan and Apply
     uses: jeel-gajera-prominentpixel/terraform-shared-pipeline/.github/workflows/aws_infrastructure_deployment.yml@main
     with:
-      WORKING_DIRECTORY: ${{ env.WORKING_DIRECTORY }}
-      ENVIRONMENTS_CONFIG_DIR: ${{ env.TFVARS_FILE }}
-      BACKEND_CONFIG_DIR: ${{ env.BACKEND_FILE }}
-      AWS_REGION: ${{ env.AWS_REGION }}
+      WORKING_DIRECTORY: resources
+      ENVIRONMENTS_CONFIG_DIR: "../environment/intern/us-east-1/dev/input.tfvars"
+      BACKEND_CONFIG_DIR: "../environment/intern/us-east-1/dev/backend.tfvars"
+      AWS_REGION: us-east-1
       action: ${{ github.event.inputs.action }}
     secrets:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
