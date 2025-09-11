@@ -27,4 +27,6 @@ jobs:
       BACKEND_CONFIG_DIR: environment/intern/us-east-1/dev/backend.tfvars
       AWS_REGION: us-east-1
       action: ${{ inputs.action }}
+      env:
+      GITHUB_TOKEN: ${{ secrets.ACTIONS_TOKEN }}
     secrets: inherit
