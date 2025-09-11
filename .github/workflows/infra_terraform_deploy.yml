@@ -1,9 +1,7 @@
 # .github/workflows/aws_infra_deployment.yml
 name: Terraform infra deployment
 
-permissions:
-  contents: read
-  id-token: write
+
 on:
   workflow_dispatch:
     inputs:
@@ -16,6 +14,10 @@ on:
           - plan
           - plan-apply
           - destroy
+
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   deploy:
