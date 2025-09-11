@@ -23,8 +23,8 @@ jobs:
     uses: jeel-gajera-prominentpixel/terraform-shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
       WORKING_DIRECTORY: resources
-      ENVIRONMENTS_CONFIG_DIR: environment/intern/us-east-1/dev/input.tfvars
-      BACKEND_CONFIG_DIR: environment/intern/us-east-1/dev/backend.tfvars
+      ENVIRONMENTS_CONFIG_DIR: "../environment/intern/us-east-1/dev/input.tfvars"
+      BACKEND_CONFIG_DIR: "../environment/intern/us-east-1/dev/backend.tfvars"
       AWS_REGION: us-east-1
       action: ${{ inputs.action }}
     secrets: 
