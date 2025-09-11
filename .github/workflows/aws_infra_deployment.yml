@@ -13,11 +13,9 @@ on:
           - plan-apply
           - destroy
 
-env:
-  AWS_REGION: 
-  WORKING_DIRECTORY: resources
-  TFVARS_FILE: 
-  BACKEND_FILE: 
+permissions:
+  contents: read
+
 
 jobs:
   deploy:
