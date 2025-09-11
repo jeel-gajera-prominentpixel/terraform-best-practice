@@ -1,4 +1,4 @@
-name : 'Terraform Pipeline'
+name: Terraform Pipeline
 
 on:
   workflow_dispatch:
@@ -19,7 +19,6 @@ env:
   TFVARS_FILE: "../environment/intern/us-east-1/dev/input.tfvars"
   BACKEND_FILE: "../environment/intern/us-east-1/dev/backend.tfvars"
 
-
 jobs:
   deploy:
     name: Terraform Plan and Apply
@@ -29,7 +28,7 @@ jobs:
       ENVIRONMENTS_CONFIG_DIR: ${{ env.TFVARS_FILE }}
       BACKEND_CONFIG_DIR: ${{ env.BACKEND_FILE }}
       AWS_REGION: ${{ env.AWS_REGION }}
-      INPUT_ACTION : ${{ inputs.action }}
+      action: ${{ inputs.action }}
     secrets:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
