@@ -1,6 +1,6 @@
-name: Terraform Pipeline
-permissions:
-  contents: read
+# .github/workflows/aws_infra_deployment.yml
+name: Terraform infra deployment
+
 
 on:
   workflow_dispatch:
@@ -15,19 +15,20 @@ on:
           - plan-apply
           - destroy
 
-
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   deploy:
     name: Terraform Plan and Apply
-    uses: jeel-gajera-prominentpixel/terraform-shared-pipeline/.github/workflows/aws_infrastructure_deployment.yml@main
+    uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
       WORKING_DIRECTORY: resources
       ENVIRONMENTS_CONFIG_DIR: "../environment/intern/us-east-1/dev/input.tfvars"
       BACKEND_CONFIG_DIR: "../environment/intern/us-east-1/dev/backend.tfvars"
       AWS_REGION: us-east-1
-      action: ${{ github.event.inputs.action }}
-      
-    secrets: inherit
-    
-      
+      action: ${{ inputs.action }}
+    secrets: 
+      SHARED_DEPLOYMENT_ROLE: ${{secrets.SHARED_DEPLOYMENT_ROLE}}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
