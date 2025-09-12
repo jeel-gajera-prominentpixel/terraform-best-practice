@@ -6,6 +6,11 @@ variable "region" {
 variable "env" {
   type        = string
   description = "environment type"
+  
+  validation {
+    condition     = contains(["dev", "uat", "prod"], var.env)
+    error_message = "env must be one of: dev, uat, prod."
+  }
 }
 
 variable "account_number" {
