@@ -3,7 +3,7 @@ module "kms" {
 
 
   tags    = local.tags
-  create  = true
+  create  = false
   aliases = var.kms_key_alias
 
   deletion_window_in_days = var.key_retention_in_days
