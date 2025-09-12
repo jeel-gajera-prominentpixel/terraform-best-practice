@@ -13,7 +13,7 @@ module "cloudfront" {
     s3_origin = {
       domain_name = local.s3_static_website_hosting_domain
       origin_id   = var.cloudfront_s3_origin_id
-
+    
       custom_origin_config = {
         http_port              = 80
         https_port             = 443
@@ -42,8 +42,8 @@ module "cloudfront" {
 
     compress    = true
     min_ttl     = 0
-    default_ttl = 3600
-    max_ttl     = 86400
+    default_ttl = 36
+    max_ttl     = 1000
   }
 depends_on = [ module.s3_bucket ]
 }

@@ -11,7 +11,10 @@ module "s3_bucket" {
   tags              = local.tags
 
   website = local.website
-
+  
+  attach_policy = true
+  policy = data.aws_iam_policy_document.s3_bucket_policy.json
+  
   server_side_encryption_configuration = local.sse_rule
 
   versioning = {
