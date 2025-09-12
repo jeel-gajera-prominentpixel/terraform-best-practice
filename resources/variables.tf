@@ -129,34 +129,12 @@ variable "key_usage" {
   type        = string
   default     = null
 }
-variable "policy" {
-  description = "A valid policy JSON document. Although this is a key policy, not an IAM policy, an `aws_iam_policy_document`, in the form that designates a principal, can be used"
-  type        = string
-  default     = null
-}
 
-variable "key_owners" {
-  description = "A list of IAM ARNs for those who will have full key permissions (`kms:*`)"
-  type        = list(string)
-  default     = []
-}
-
-variable "key_users" {
-  description = "A list of IAM ARNs for [key users](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#key-policy-default-allow-users)"
-  type        = list(string)
-  default     = []
-}
-
-variable "key_service_users" {
-  description = "A list of IAM ARNs for [key service users](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html#key-policy-service-integration)"
-  type        = list(string)
-  default     = []
-}
 
 variable "kms_key_alias" {
   type        = list(any)
   description = "KMS key alias"
-  default     = ["alias/kms-key-module"]
+  default     = ["jg/kms-key-module"]
 }
 
 ### cloudfront ###
