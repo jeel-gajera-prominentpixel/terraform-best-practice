@@ -37,7 +37,8 @@ module "lambda_function" {
       source_arn = "arn:aws:s3:::${var.bucket_arn_lambda_trigger}"
     }
   }
-
+  ignore_source_code_hash = true
+  quiet_archive_local_exec = true
 
 }
 
