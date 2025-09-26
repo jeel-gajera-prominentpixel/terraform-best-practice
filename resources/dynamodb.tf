@@ -1,5 +1,5 @@
 module "dynamodb_table" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-dynamodb-table?ref=main"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-dynamodb-table?ref=v1.0.0"
 
   name = "${var.prefix_company}-dyndb-${var.dynamodb_name}-${local.prefix_region_map[var.region]}-${var.env}"
 

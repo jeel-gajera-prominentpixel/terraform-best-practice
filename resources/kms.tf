@@ -1,5 +1,5 @@
 module "kms" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-kms?ref=main"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-kms?ref=v1.0.0"
 
 
   tags    = local.tags

@@ -1,5 +1,5 @@
 module "api_gateway_v2" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-apigateway-v2?ref=main"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-apigateway-v2?ref=v1.0.0"
 
 
   name            = "${var.prefix_company}-apigv2-${var.apigv2_name}-${local.prefix_region_map[var.region]}-${var.env}"

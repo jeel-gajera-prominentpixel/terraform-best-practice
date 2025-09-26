@@ -1,5 +1,5 @@
 module "iam_role" {
-  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-iam//modules/iam-role?ref=main"
+  source = "git@github.com:jeel-gajera-prominentpixel/terraform-modules.git//terraform-aws-iam//modules/iam-role?ref=v1.0.0"
 
   name = "${var.prefix_company}-iam-${var.iam_policy_name}-${var.iam_role_name}-${local.prefix_region_map[var.region]}-${var.env}"
 
