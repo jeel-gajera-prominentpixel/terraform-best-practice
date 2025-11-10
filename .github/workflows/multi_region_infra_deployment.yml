@@ -1,0 +1,47 @@
+# .github/workflows/multi_region_infra_deployment.yml
+name: Terraform Multi region infra deployment
+
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Choose action: plan, plan-apply, destroy'
+        required: true
+        default: 'plan'
+        type: choice
+        options:
+          - plan
+          - plan-apply
+          - destroy
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-use1:
+    name: Terraform-${{ inputs.action }}
+    uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
+    with:
+      WORKING_DIRECTORY: resources
+      ENVIRONMENTS_CONFIG_DIR: "../environment/multi-region/us-east-1/dev/input.tfvars"
+      BACKEND_CONFIG_DIR: "../environment/multi-region/us-east-1/dev/backend.tfvars"
+      AWS_REGION: us-east-1
+      action: ${{ inputs.action }}
+    secrets: 
+      SHARED_DEPLOYMENT_ROLE: ${{secrets.SHARED_DEPLOYMENT_ROLE}}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+
+  deploy-usw2:
+    name: Terraform-${{ inputs.action }}
+    uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
+    with:
+      WORKING_DIRECTORY: resources
+      ENVIRONMENTS_CONFIG_DIR: "../environment/multi-region/us-west-2/dev/input.tfvars"
+      BACKEND_CONFIG_DIR: "../environment/multi-region/us-west-2/dev/backend.tfvars"
+      AWS_REGION: us-west-2
+      action: ${{ inputs.action }}
+    secrets: 
+      SHARED_DEPLOYMENT_ROLE: ${{secrets.SHARED_DEPLOYMENT_ROLE}}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
