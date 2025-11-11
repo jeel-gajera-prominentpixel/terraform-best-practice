@@ -35,6 +35,7 @@ jobs:
 
   deploy-usw2:
     name: Terraform-${{ inputs.action }}
+    needs: [deploy-use1]
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
       WORKING_DIRECTORY: resources
