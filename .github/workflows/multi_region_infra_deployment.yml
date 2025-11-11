@@ -24,7 +24,7 @@ jobs:
     name: Terraform-${{ inputs.action }}
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
-      WORKING_DIRECTORY: resources
+      WORKING_DIRECTORY: multi-region-resources
       ENVIRONMENTS_CONFIG_DIR: "../environment/multi-region/us-east-1/dev/input.tfvars"
       BACKEND_CONFIG_DIR: "../environment/multi-region/us-east-1/dev/backend.tfvars"
       AWS_REGION: us-east-1
@@ -38,7 +38,7 @@ jobs:
     needs: [deploy-use1]
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
-      WORKING_DIRECTORY: resources
+      WORKING_DIRECTORY: multi-region-resources
       ENVIRONMENTS_CONFIG_DIR: "../environment/multi-region/us-west-2/dev/input.tfvars"
       BACKEND_CONFIG_DIR: "../environment/multi-region/us-west-2/dev/backend.tfvars"
       AWS_REGION: us-west-2
