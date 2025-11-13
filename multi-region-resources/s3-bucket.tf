@@ -3,7 +3,7 @@ module "s3_bucket" {
 
   bucket        = "${var.prefix_company}-s3-${var.bucket_name}-${local.prefix_region_map[var.region]}-${var.env}"
   acl           = null
-  lifecycle_rules = is_primary ? local.s3_lifecycle_rules : []
+  lifecycle_rules = var.is_primary ? local.s3_lifecycle_rules : []
   block_public_acls = true
   tags              = local.tags
 
