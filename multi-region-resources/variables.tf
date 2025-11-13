@@ -72,3 +72,9 @@ variable "bucket_versioning" {
   description = "s3 bucket versioning"
   default     = true
 }
+
+
+variable "is_primary" {
+  type    = bool
+  default = false
+}

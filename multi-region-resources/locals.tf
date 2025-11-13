@@ -70,4 +70,17 @@ locals {
     expiration = 90
   }
 
+  s3_lifecycle_rules = [
+    {
+      id     = "s3-lifecycle-rule"
+      status = "Enabled"
+      transition = [
+        {
+          days          = 30
+          storage_class = "STANDARD_IA"
+        }
+      ]
+    }
+  ]
+
 }
