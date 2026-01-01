@@ -38,9 +38,9 @@ jobs:
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
 
   deploy-usw2:
+    if: ${{ inputs.deploy_to_usw2 }}
     name: Terraform-${{ inputs.action }}
     needs: [deploy-use1]
-    if: ${{ inputs.deploy_to_usw2 }}
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
       WORKING_DIRECTORY: dynamodb-replication-poc
