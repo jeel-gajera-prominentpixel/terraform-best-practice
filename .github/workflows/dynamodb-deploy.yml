@@ -1,4 +1,4 @@
-name: Terraform infra deployment
+name: Terraform infra deployment dyndb
 
 
 on:
