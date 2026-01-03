@@ -123,3 +123,8 @@ variable "dynamodb_ttl_attribute_name" {
   type    = string
   default = "expiration_ts"
 }
+
+variable "outbound_did" {
+  type    = string
+  default = "ff6bb58d-396c-47a8-b538-9446bc934705"
+}
