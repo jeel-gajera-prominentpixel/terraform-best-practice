@@ -1,5 +1,5 @@
 module "amazon_connect" {
-  source                            = "git@github.com:jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-amazonconnect-wrapper?ref=main"
+  source                            = "git@github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-amazonconnect-wrapper?ref=main"
   region_prefix                     = local.region_prefix
   company_prefix                    = var.company_prefix
   env                               = var.env
