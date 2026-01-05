@@ -1,7 +1,7 @@
 module "amazon_connect" {
   source                            = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-amazonconnect-wrapper?ref=main"
   region_prefix                     = local.region_prefix
-  company_prefix                    = var.company_prefix
+  company_prefix                    = var.prefix_company
   env                               = var.env
   name                              = "digiclarity-training"
   create_instance                   = false

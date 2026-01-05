@@ -37,6 +37,7 @@ locals {
     "us-west-1"      = "usw1"
     "us-west-2"      = "usw2"
   }
+  region_prefix = local.prefix_region_map["${var.region}"]
   tags = {
     company    = var.company
     env        = var.env
