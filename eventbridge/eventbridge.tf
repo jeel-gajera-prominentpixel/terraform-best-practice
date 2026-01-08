@@ -3,11 +3,11 @@ module "eventbridge" {
 
     depends_on = [ module.lambda_function ]
   # Required naming inputs
-  company_prefix = "pp"
-  company        = "prominentpixel"
+  company_prefix = var.company_prefix
+  company        = "jeelgajera"
   application    = "scheduler"
-  environment    = "dev"
-  region_suffix  = "use1"
+  environment    = var.env
+  region_suffix  = local.region_prefix
 
   schedules = {
     lambda_rate_2_min = {
