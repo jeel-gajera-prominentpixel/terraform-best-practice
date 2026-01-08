@@ -1,6 +1,7 @@
 module "eventbridge" {
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-eventbridge-wrapper?ref=main"
 
+    depends_on = [ module.lambda_function ]
   # Required naming inputs
   company_prefix = "pp"
   company        = "prominentpixel"
@@ -21,9 +22,13 @@ module "eventbridge" {
       # Role + permission handled per-schedule
       create_role          = true
       attach_lambda_policy = true
-      lambda_target_arns   = [
+
+      lambda_target_arns = [
         module.lambda_function.lambda_function_arn
       ]
+
+      # Add this line to satisfy module's `each.value.arn` reference
+      arn = module.lambda_function.lambda_function_arn
     }
   }
 
