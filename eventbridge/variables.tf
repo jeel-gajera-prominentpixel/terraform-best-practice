@@ -128,3 +128,16 @@ variable "outbound_did" {
   type    = string
   default = "ff6bb58d-396c-47a8-b538-9446bc934705"
 }
+### lambda ###
+
+variable "lambda_name" {
+  type        = string
+  description = "Lambda name"
+  default     = "public-lambda"
+}
+
+variable "lambda_handler" {
+  type        = string
+  description = "Lambda handler name"
+  default     = "lambda_function.lambda_handler"
+}
