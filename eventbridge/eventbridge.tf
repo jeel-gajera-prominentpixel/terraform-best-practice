@@ -1,5 +1,5 @@
 module "eventbridge" {
-  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//modules/eventbridge?ref=main"
+  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-eventbridge-wrapper?ref=main"
 
   # ─────────────────────────────
   # REQUIRED NAMING INPUTS
