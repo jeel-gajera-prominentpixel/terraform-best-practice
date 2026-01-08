@@ -3,7 +3,7 @@ module "eventbridge" {
 
     depends_on = [ module.lambda_function ]
   # Required naming inputs
-  company_prefix = var.company_prefix
+  company_prefix = var.prefix_company
   company        = "jeelgajera"
   application    = "scheduler"
   environment    = var.env
