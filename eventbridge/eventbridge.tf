@@ -24,16 +24,6 @@ module "eventbridge" {
       lambda_target_arns   = [
         module.lambda_function.lambda_function_arn
       ]
-
-      # SINGLE target (Lambda)
-      target = {
-        arn = module.lambda_function.lambda_function_arn
-
-        input = jsonencode({
-          source = "eventbridge-scheduler"
-          task   = "periodic-job"
-        })
-      }
     }
   }
 
