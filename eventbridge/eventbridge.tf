@@ -1,14 +1,12 @@
 module "eventbridge" {
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-eventbridge-wrapper?ref=main"
 
-  # ─────────────────────────────
-  # REQUIRED NAMING INPUTS
-  # ─────────────────────────────
-  company_prefix = var.prefix_company
-  company        = var.company
+  # Required naming inputs
+  company_prefix = "pp"
+  company        = "prominentpixel"
   application    = "scheduler"
-  environment    = var.env
-  region_suffix  = local.region_prefix
+  environment    = "dev"
+  region_suffix  = "use1"
 
   schedules = {
     lambda_rate_2_min = {
@@ -20,14 +18,16 @@ module "eventbridge" {
         mode = "OFF"
       }
 
-      # 🔴 ROLE + PERMISSION FLAGS (PER-SCHEDULE)
+      # Role + permission handled per-schedule
       create_role          = true
       attach_lambda_policy = true
-      lambda_target_arns   = [module.lambda_function.arn]
+      lambda_target_arns   = [
+        module.lambda_function.lambda_function_arn
+      ]
 
-      # ✅ SINGLE TARGET (Lambda)
+      # SINGLE target (Lambda)
       target = {
-        arn = module.lambda_function.arn
+        arn = module.lambda_function.lambda_function_arn
 
         input = jsonencode({
           source = "eventbridge-scheduler"
