@@ -1,5 +1,5 @@
 module "eventbridge" {
-  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-eventbridge-wrapper?ref=main"
+  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-eventbridge-wrapper?ref=main"
 
   name        = "sample-scheduler"
   environment = "dev"
