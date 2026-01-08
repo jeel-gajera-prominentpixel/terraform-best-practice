@@ -32,8 +32,8 @@ module "eventbridge" {
     }
   }
 
-  tags = {
-    Project = "scheduler-demo"
-    Env     = "dev"
-  }
+#   tags = {
+#     Project = "scheduler-demo"
+#     Env     = "dev"
+#   }
 }
