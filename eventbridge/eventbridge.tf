@@ -39,6 +39,7 @@
 
   # Create schedules using EventBridge Scheduler
   create_schedules = true
+  create_role      = false
   
   schedules = {
   lambda-every-2-minutes = {
