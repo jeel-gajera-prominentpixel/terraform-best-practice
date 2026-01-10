@@ -40,10 +40,10 @@
   # Create schedules using EventBridge Scheduler
   create_schedules = true
   create_role      = false
-  
+
   schedules = {
-  lambda-every-2-minutes = {
-    description         = "Trigger Lambda function every 2 minutes"
+  lambda-invoke = {
+    description         = "Trigger Lambda function every 1 hour"
     schedule_expression = "rate(1 hours)"
     timezone            = "UTC"
     
@@ -53,6 +53,8 @@
 
     arn      = module.lambda_function.lambda_function_arn
     role_arn = module.eventbridge_scheduler_role.iam_role_arn
+
+    retry_policy = null
   }
 }
 
