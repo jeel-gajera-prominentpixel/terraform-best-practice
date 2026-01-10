@@ -52,7 +52,7 @@
 
       target = {
         arn      = module.lambda_function.lambda_function_arn
-        role_arn = aws_iam_role.eventbridge_scheduler.arn
+        role_arn = module.eventbridge_scheduler_role.arn
       }
     }
   }
