@@ -43,7 +43,7 @@
   schedules = {
   lambda-every-2-minutes = {
     description         = "Trigger Lambda function every 2 minutes"
-    schedule_expression = "rate(2 minutes)"
+    schedule_expression = "rate(1 hours)"
     timezone            = "UTC"
     
     flexible_time_window = {
