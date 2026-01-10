@@ -40,3 +40,17 @@ provider "aws" {
     role_arn = "arn:aws:iam::501046919017:role/jg-iam-github-oidc-dev-role"
   }
 }
+
+terraform {
+  required_version = ">= 1.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
