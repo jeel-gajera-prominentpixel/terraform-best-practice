@@ -41,21 +41,19 @@
   create_schedules = true
   
   schedules = {
-    lambda-every-2-minutes = {
-      description         = "Trigger Lambda function every 2 minutes"
-      schedule_expression = "rate(2 minutes)"
-      timezone            = "UTC"
-      
-      flexible_time_window = {
-        mode = "OFF"
-      }
-
-      target = {
-        arn      = module.lambda_function.lambda_function_arn
-        role_arn = module.eventbridge_scheduler_role.iam_role_arn
-      }
+  lambda-every-2-minutes = {
+    description         = "Trigger Lambda function every 2 minutes"
+    schedule_expression = "rate(2 minutes)"
+    timezone            = "UTC"
+    
+    flexible_time_window = {
+      mode = "OFF"
     }
+
+    arn      = module.lambda_function.lambda_function_arn
+    role_arn = module.eventbridge_scheduler_role.iam_role_arn
   }
+}
 
   tags = {
     Name        = "lambda-scheduler"
