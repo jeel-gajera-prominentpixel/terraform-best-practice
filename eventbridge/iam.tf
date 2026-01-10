@@ -19,7 +19,7 @@ module "lambda_invoke_policy" {
       {
         Effect   = "Allow"
         Action   = "lambda:InvokeFunction"
-        Resource = module.lambda_function.lambda_function_arn
+        Resource = [module.lambda_function.lambda_function_arn,"${module.lambda_function.lambda_function_arn}/*"]
       }
     ]
   })
