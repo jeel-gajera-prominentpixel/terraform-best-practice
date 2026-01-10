@@ -54,7 +54,9 @@
     arn      = module.lambda_function.lambda_function_arn
     role_arn = module.eventbridge_scheduler_role.iam_role_arn
 
-    retry_policy = null
+    retry_policy = {
+        maximum_retry_attempts = 0  # ← This disables retries
+      }
   }
 }
 
