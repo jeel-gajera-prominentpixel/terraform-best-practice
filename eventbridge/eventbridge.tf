@@ -43,7 +43,7 @@ module "create_eventbridge_schedule" {
   source               = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-eventbridge-wrapper?ref=main"
   create_bus           = false
 
-  role_name            = format("%s-iam-eventbridge-trigger-role-%s-%s", var.prefix_company, local.prefix_region, var.env)
+  # role_name            = format("%s-iam-eventbridge-trigger-role-%s-%s", var.prefix_company, local.prefix_region, var.env)
    # Required naming inputs
   company_prefix = var.prefix_company
   company        = "jeelgajera"
