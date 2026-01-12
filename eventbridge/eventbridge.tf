@@ -38,11 +38,12 @@
   create_bus = false 
 
   # Required naming inputs
-  prefix_company = var.prefix_company
+  company        = var.company
+  company_prefix = var.prefix_company
   application    = "scheduler"
-  prefix_region  = local.region_prefix
-  lob            = "poc"
-  env            = var.env
+  region_suffix  = local.region_prefix
+  # lob            = "poc"
+  envvironment   = var.env
 
   # rules = {
   #   invoke_lambda = {
