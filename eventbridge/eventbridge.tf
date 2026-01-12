@@ -49,9 +49,10 @@
   env            = var.env
 
   rules = {
-    crons = {
+    invoke_lambda = {
       description         = "Trigger for a Lambda"
       schedule_expression = "rate(5 minutes)"
+      role_arn            = module.eventbridge_scheduler_role.iam_role_arn
     }
   }
 
