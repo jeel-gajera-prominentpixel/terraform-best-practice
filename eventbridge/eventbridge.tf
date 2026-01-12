@@ -36,7 +36,7 @@ module "eventbridge" {
   source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-eventbridge-wrapper?ref=develop"
 
   create_bus = false 
-  create_role = false
+  # create_role = false
   # Required naming inputs
   company        = var.company
   company_prefix = var.prefix_company
