@@ -33,7 +33,7 @@
  
 
  module "eventbridge" {
-  source  = "./modules_wrapper//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-eventbridge"
+  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-eventbridge?ref=develop"
 
   create_bus = false  # Use default event bus
 

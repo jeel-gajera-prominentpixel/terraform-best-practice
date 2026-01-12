@@ -21,7 +21,7 @@
 # }
 
 module "lambda_function" {
-  source  = "./modules_wrapper/jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-lambda"
+  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-lambda?ref=develop"
 
   function_name = "${var.prefix_company}-lmda-${var.lambda_name}-${local.prefix_region_map[var.region]}-${var.env}"
   description   = "Lambda function triggered by EventBridge Scheduler"
