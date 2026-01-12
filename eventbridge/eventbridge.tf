@@ -36,7 +36,7 @@
   source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-eventbridge?ref=develop"
 
   create_bus = false  # Use default event bus
-
+  bus_name   = "default"
   # Create schedules using EventBridge Scheduler
   # create_schedules = true
   # create_role      = false

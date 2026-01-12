@@ -40,7 +40,7 @@ module "lambda_function" {
   create_role   = true
   publish       = true
   
-  local_existing_package = "${path.module}/lambda_code"
+  local_existing_package = "${path.module}/lambda_code/lambda_function.zip"
   ignore_source_code_hash = true
   environment_variables = {
     ENVIRONMENT = "poc"
