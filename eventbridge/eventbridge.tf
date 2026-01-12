@@ -33,7 +33,7 @@
  
 
  module "eventbridge" {
-  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-eventbridge?ref=develop"
+  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-eventbridge-wrapper?ref=develop"
 
   create_bus = false 
 
@@ -44,22 +44,39 @@
   lob            = "poc"
   env            = var.env
 
-  rules = {
-    invoke_lambda = {
-      description         = "Trigger for a Lambda"
-      schedule_expression = "rate(5 minutes)"
-      role_arn            = module.eventbridge_scheduler_role.iam_role_arn
-    }
-  }
+  # rules = {
+  #   invoke_lambda = {
+  #     description         = "Trigger for a Lambda"
+  #     schedule_expression = "rate(5 minutes)"
+  #     role_arn            = module.eventbridge_scheduler_role.iam_role_arn
+  #   }
+  # }
 
-  targets = {
-    invoke_lambda = [
-      {
-        name  = "lambda-invoke-schedular"
-        arn   = module.lambda_function.lambda_function_arn
-        input = jsonencode({ "job" : "cron-by-rate" })
+  # targets = {
+  #   invoke_lambda = [
+  #     {
+  #       name  = "lambda-invoke-schedular"
+  #       arn   = module.lambda_function.lambda_function_arn
+  #       input = jsonencode({ "job" : "cron-by-rate" })
+  #     }
+  #   ]
+  # }
+
+    schedules = {
+    lambda-every-2-minutes = {
+      description         = "Trigger Lambda function every 2 minutes"
+      schedule_expression = "rate(2 minutes)"
+      timezone            = "UTC"
+      
+      flexible_time_window = {
+        mode = "OFF"
       }
-    ]
+
+      target = {
+        arn      = module.lambda_function.lambda_function_arn
+        role_arn = module.eventbridge_scheduler_role.iam_role_arn
+      }
+    }
   }
 
   tags = {
