@@ -37,6 +37,13 @@ module "eventbridge_scheduler_role" {
   role_name               = "${module.lambda_function.lambda_function_name}-scheduler-role"
   role_requires_mfa       = false
   trusted_role_services   = ["scheduler.amazonaws.com"]
+
+  # REQUIRED inputs
+  prefix_company = var.prefix_company
+  application    = var.application
+  prefix_region  = local.prefix_region_map[var.region]
+  lob             = var.lob
+  env             = var.env
   
   # Attach custom policy for Lambda invocation
   custom_role_policy_arns = [module.lambda_invoke_policy.arn]
