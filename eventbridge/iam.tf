@@ -45,9 +45,9 @@ module "eventbridge_scheduler_role" {
 
   # REQUIRED inputs
   prefix_company = var.prefix_company
-  application    = var.application
+  application    = "invoke-${var.lambda_name}"
   prefix_region  = local.prefix_region_map[var.region]
-  lob             = var.lob
+  lob             = "poc"
   env             = var.env
   
   # Attach custom policy for Lambda invocation

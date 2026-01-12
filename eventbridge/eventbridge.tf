@@ -59,7 +59,7 @@
     crons = [
       {
         name  = "lambda-invoke-schedular"
-        arn   = module.lambda.lambda_function_arn
+        arn   = module.lambda_function.lambda_function_arn
         input = jsonencode({ "job" : "cron-by-rate" })
       }
     ]
