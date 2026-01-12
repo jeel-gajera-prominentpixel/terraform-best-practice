@@ -32,7 +32,7 @@
  
  
 
- module "eventbridge" {
+module "eventbridge" {
   source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-eventbridge-wrapper?ref=develop"
 
   create_bus = false 
@@ -43,7 +43,7 @@
   application    = "scheduler"
   region_suffix  = local.region_prefix
   # lob            = "poc"
-  envvironment   = var.env
+  environment   = var.env
 
   # rules = {
   #   invoke_lambda = {
@@ -73,10 +73,9 @@
         mode = "OFF"
       }
 
-      target = {
-        arn      = module.lambda_function.lambda_function_arn
-        role_arn = module.eventbridge_scheduler_role.iam_role_arn
-      }
+      arn      = module.lambda_function.lambda_function_arn
+      role_arn = module.eventbridge_scheduler_role.iam_role_arn
+      
     }
   }
 
