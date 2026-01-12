@@ -38,8 +38,8 @@
   create_bus = false  # Use default event bus
 
   # Create schedules using EventBridge Scheduler
-  create_schedules = true
-  create_role      = false
+  # create_schedules = true
+  # create_role      = false
 
   # Required naming inputs
   prefix_company = var.prefix_company
@@ -48,23 +48,25 @@
   lob            = "poc"
   env            = var.env
 
-  schedules = {
-  lambda-invoke = {
-    description         = "Trigger Lambda function every 1 hour"
-    schedule_expression = "rate(1 hours)"
-    timezone            = "UTC"
-    
-    flexible_time_window = {
-      mode = "OFF"
+  rules = {
+    crons = {
+      description         = "Trigger for a Lambda"
+      schedule_expression = "rate(5 minutes)"
     }
-
-    arn      = module.lambda_function.lambda_function_arn
-    role_arn = module.eventbridge_scheduler_role.iam_role_arn
   }
-}
+
+  targets = {
+    crons = [
+      {
+        name  = "lambda-invoke-schedular"
+        arn   = module.lambda.lambda_function_arn
+        input = jsonencode({ "job" : "cron-by-rate" })
+      }
+    ]
+  }
 
   tags = {
-    Name        = "lambda-scheduler"
+    Name        = "lambda-invoke-scheduler"
     Environment = "poc"
     ManagedBy   = "Terraform"
   }
