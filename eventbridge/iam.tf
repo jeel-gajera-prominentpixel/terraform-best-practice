@@ -10,6 +10,11 @@ module "lambda_invoke_policy" {
   source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-iam/iam-policy?ref=develop"
 
   name        = module.lambda_function.lambda_function_name
+  prefix_company = var.prefix_company
+  application    = var.lambda_name
+  prefix_region  = local.region_prefix
+  lob            = "poc"
+  env            = var.env
   description = "Allows EventBridge Scheduler to invoke Lambda"
 
   policy = jsonencode({
