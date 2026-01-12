@@ -38,8 +38,14 @@
   create_bus = false  # Use default event bus
 
   # Create schedules using EventBridge Scheduler
-  create_schedules = true
-  create_role      = false
+  # create_schedules = true
+  # create_role      = false
+
+  company_prefix = var.prefix_company
+  company        = "jeelgajera"
+  application    = "scheduler"
+  environment    = var.env
+  region_suffix  = local.region_prefix
 
   schedules = {
   lambda-invoke = {
