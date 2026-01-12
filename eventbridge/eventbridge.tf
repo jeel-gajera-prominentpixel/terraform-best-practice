@@ -41,6 +41,13 @@
   create_schedules = true
   create_role      = false
 
+  # Required naming inputs
+  prefix_company = var.prefix_company
+  application    = "scheduler"
+  prefix_region  = local.region_prefix
+  lob            = "poc"
+  env            = var.env
+
   schedules = {
   lambda-invoke = {
     description         = "Trigger Lambda function every 1 hour"
