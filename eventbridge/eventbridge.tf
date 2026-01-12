@@ -77,6 +77,20 @@ module "eventbridge" {
       role_arn = module.eventbridge_scheduler_role.iam_role_arn
       
     }
+
+    lambda-every-1-minutes = {
+      description         = "Trigger Lambda function every 1 minutes"
+      schedule_expression = "rate(1 minutes)"
+      timezone            = "UTC"
+      
+      flexible_time_window = {
+        mode = "OFF"
+      }
+
+      arn      = module.lambda_function.lambda_function_arn
+      role_arn = module.eventbridge_scheduler_role.iam_role_arn
+      
+    }
   }
 
   tags = {
