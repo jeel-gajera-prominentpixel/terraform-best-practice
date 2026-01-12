@@ -7,7 +7,7 @@
 # }
 
 module "lambda_invoke_policy" {
-  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-iam/iam-policy?ref=develop"
+  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-iam/iam-policy?ref=main"
 
   name        = module.lambda_function.lambda_function_name
   description = "Allows EventBridge Scheduler to invoke Lambda"
@@ -31,7 +31,7 @@ module "lambda_invoke_policy" {
 
 
 module "eventbridge_scheduler_role" {
-  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-iam/iam-assumable-roles?ref=develop"
+  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-iam/iam-assumable-roles?ref=main"
 
   create_role             = true
   role_name               = "${module.lambda_function.lambda_function_name}-scheduler-role"
