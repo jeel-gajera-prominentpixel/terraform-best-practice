@@ -33,19 +33,13 @@
  
 
  module "eventbridge" {
-  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//ccaas-terraform-modules-wrapper/terraform-aws-eventbridge-wrapper?ref=main"
+  source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-eventbridge?ref=main"
 
   create_bus = false  # Use default event bus
 
   # Create schedules using EventBridge Scheduler
-  # create_schedules = true
-  # create_role      = false
-
-  company_prefix = var.prefix_company
-  company        = "jeelgajera"
-  application    = "scheduler"
-  environment    = var.env
-  region_suffix  = local.region_prefix
+  create_schedules = true
+  create_role      = false
 
   schedules = {
   lambda-invoke = {
