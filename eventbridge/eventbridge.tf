@@ -35,11 +35,7 @@
  module "eventbridge" {
   source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//jb-ccaas-terraform-modules-wrapper/jb-terraform-aws-eventbridge?ref=develop"
 
-  create_bus = false  # Use default event bus
-
-  # Create schedules using EventBridge Scheduler
-  # create_schedules = true
-  # create_role      = false
+  create_bus = false 
 
   # Required naming inputs
   prefix_company = var.prefix_company
@@ -57,7 +53,7 @@
   }
 
   targets = {
-    crons = [
+    invoke_lambda = [
       {
         name  = "lambda-invoke-schedular"
         arn   = module.lambda_function.lambda_function_arn
