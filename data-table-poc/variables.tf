@@ -19,7 +19,7 @@ variable "account_number" {
   default     = null
 }
 
-variable "prefix_company" {
+variable "company_prefix" {
   type        = string
   description = "Company prefix"
 }

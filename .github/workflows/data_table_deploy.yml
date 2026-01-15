@@ -13,6 +13,11 @@ on:
           - plan
           - plan-apply
           - destroy
+      deploy_to_usw2:
+        description: 'Deploy to us-west-2 region'
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   id-token: write
@@ -33,6 +38,7 @@ jobs:
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
 
   deploy-usw2:
+    if: ${{ inputs.deploy_to_usw2 }}
     name: Terraform-${{ inputs.action }}
     needs: [deploy-use1]
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main

@@ -5,17 +5,17 @@ module "s3_cfn_bucket" {
   acl                      = null
   public_acl_configuration = null
   versioning_configuration = { status = true, mfa_delete = false }
-  encryption_configuration = {
-    rule = [
-      {
-        apply_server_side_encryption_by_default = {
-          sse_algorithm     = "aws:kms"
-          kms_master_key_id = data.aws_kms_key.common_aws_kms_key.id
-        }
-        bucket_key_enabled = true
-      }
-    ]
-  }
+  # encryption_configuration = {
+  #   rule = [
+  #     {
+  #       apply_server_side_encryption_by_default = {
+  #         sse_algorithm     = "aws:kms"
+  #         kms_master_key_id = data.aws_kms_key.common_aws_kms_key.id
+  #       }
+  #       bucket_key_enabled = true
+  #     }
+  #   ]
+  # }
   tags = local.tags
 }
 
