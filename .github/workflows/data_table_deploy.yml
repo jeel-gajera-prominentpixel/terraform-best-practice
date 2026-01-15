@@ -1,5 +1,4 @@
-# .github/workflows/multi_region_infra_deployment.yml
-name: Terraform Multi region infra deployment
+name: Data Table Infra Deploy
 
 
 on:
