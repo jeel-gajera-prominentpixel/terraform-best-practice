@@ -48,7 +48,7 @@ locals {
   }
 
   file_hash_map = {
-    "jg-data-table.yaml"     = filesha256("datatable_stack/data-table.yaml")
+    "data-table.yaml"     = filesha256("datatable_stack/data-table.yaml")
   }
   s3_cfn_objects_map = {
     "object1" = {
