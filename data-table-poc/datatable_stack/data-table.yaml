@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Create an Amazon Connect Data Table with attributes and a record
+
+Parameters:
+  pConnectInstanceArn:
+    Type: String
+    Description: ARN of the Amazon Connect instance
+
+  pLOB:
+    Type: String
+    Description: The line of business value
+
+Resources:
+  rSeasonDateRangeDataTable:
+    Type: AWS::Connect::DataTable
+    Properties:
+      InstanceArn: !Ref pConnectInstanceArn
+      Name: "training_season_config"
+      Description: "Season date ranges data table"
+      Status: "PUBLISHED"
+      ValueLockLevel: "NONE"
+      TimeZone: "America/New_York"
+      Tags:
+        - Key: lob
+          Value: !Ref pLOB
+
+  rSeasonDateRangeEndDateAttribute:
+    Type: AWS::Connect::DataTableAttribute
+    Properties:
+      InstanceArn: !Ref pConnectInstanceArn
+      DataTableArn: !GetAtt rSeasonDateRangeDataTable.Arn
+      Name: "training_season_end_date"
+      Description: "End Date of training season."
+      ValueType: "TEXT"
+      Primary: false
+  rSeasonDateRangeStartDateAttribute:
+    Type: AWS::Connect::DataTableAttribute
+    Properties:
+      InstanceArn: !Ref pConnectInstanceArn
+      DataTableArn: !GetAtt rSeasonDateRangeDataTable.Arn
+      Name: "training_season_start_date"
+      Description: "Start Date of training season."
+      ValueType: "TEXT"
+      Primary: false
+
+Outputs:
+  oSeasonDateRangeDataTableArn:
+    Description: ARN of the Amazon Connect Data Table.
+    Value: !GetAtt rSeasonDateRangeDataTable.Arn
+    Export:
+      Name: !Sub "${AWS::StackName}-SeasonDateRangeDataTableArn" 
