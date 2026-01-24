@@ -24,6 +24,11 @@ module "lambda_invoke_policy" {
         Effect   = "Allow"
         Action   = "lambda:InvokeFunction"
         Resource = [module.lambda_function.lambda_function_arn,"${module.lambda_function.lambda_function_arn}/*"]
+      },
+      {
+        Effect= "Allow",
+        Action= "sns:Publish",
+        Resource= "arn:aws:sns:us-east-1:501046919017:jg-sns-terraform_sns-use1-dev"
       }
     ]
   })
