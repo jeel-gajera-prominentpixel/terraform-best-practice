@@ -32,7 +32,7 @@ module "lambda_function" {
 
   # function_name = "${var.prefix_company}-lmda-${var.lambda_name}-${local.prefix_region_map[var.region]}-${var.env}"
   description   = "Lambda function triggered by EventBridge Scheduler"
-  handler       = "index.handler"
+  handler       = "schedule.lambda_handler"
   runtime       = "python3.11"
   timeout       = 60
   memory_size   = 128
