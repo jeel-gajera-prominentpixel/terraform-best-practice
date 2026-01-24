@@ -3,7 +3,6 @@ import boto3
 import os
 from datetime import datetime
 
-
 def lambda_handler(event, context):
     """
     Lambda function to send email notification via SNS
@@ -29,7 +28,7 @@ def lambda_handler(event, context):
     # Email subject
     subject = "EventBridge Schedule Triggered Successfully"
 
-    # Email message
+    # Email message - NOTE: Using context.aws_request_id (not context.request_id)
     message = f"""Hello,
 
 Your EventBridge Scheduler has successfully triggered the Lambda function!
@@ -38,7 +37,7 @@ Details:
 --------
 Trigger Time: {current_time}
 Function Name: {context.function_name}
-Request ID: {context.request_id}
+Request ID: {context.aws_request_id}
 Event Source: EventBridge Scheduler
 
 Event Data:
