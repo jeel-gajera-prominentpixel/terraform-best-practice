@@ -36,32 +36,9 @@ module "eventbridge" {
   source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-eventbridge-wrapper?ref=develop"
 
   create_bus = false 
-  # create_role = false
-  # Required naming inputs
-  company        = var.company
-  company_prefix = var.prefix_company
-  application    = "scheduler"
-  region_suffix  = local.region_prefix
-  # lob            = "poc"
-  environment   = var.env
-
-  # rules = {
-  #   invoke_lambda = {
-  #     description         = "Trigger for a Lambda"
-  #     schedule_expression = "rate(5 minutes)"
-  #     role_arn            = module.eventbridge_scheduler_role.iam_role_arn
-  #   }
-  # }
-
-  # targets = {
-  #   invoke_lambda = [
-  #     {
-  #       name  = "lambda-invoke-schedular"
-  #       arn   = module.lambda_function.lambda_function_arn
-  #       input = jsonencode({ "job" : "cron-by-rate" })
-  #     }
-  #   ]
-  # }
+  create = {
+    role = false
+  }
 
     schedules = {
     lambda-every-2-minutes = {
