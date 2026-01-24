@@ -1,122 +1,96 @@
 import json
-import logging
+import boto3
 import os
 from datetime import datetime
 
-# Configure logging
-logger = logging.getLogger()
-log_level = os.environ.get('LOG_LEVEL', 'INFO')
-logger.setLevel(log_level)
+# Initialize SNS client
+sns_client = boto3.client("sns")
 
-def handler(event, context):
+
+def lambda_handler(event, context):
     """
-    Lambda function triggered by EventBridge Scheduler every 2 minutes.
-    
-    Args:
-        event: EventBridge Scheduler event payload
-        context: Lambda context object
-        
-    Returns:
-        dict: Response with status code and message
+    Lambda function to send email notification when triggered by EventBridge Scheduler
+    SNS Topic ARN is passed via environment variable
     """
-    
-    logger.info(f"Function invoked at: {datetime.utcnow().isoformat()}Z")
-    logger.info(f"Event received: {json.dumps(event, default=str)}")
-    
+
+    print("=== Lambda Execution Started ===")
+    print(f"Event: {json.dumps(event)}")
+    print(f"Context: {context}")
+
+    # Get SNS Topic ARN from environment variable
+    sns_topic_arn = os.environ.get("SNS_TOPIC_ARN")
+
+    print(f"SNS_TOPIC_ARN from environment: {sns_topic_arn}")
+
+    if not sns_topic_arn:
+        error_msg = "ERROR: SNS_TOPIC_ARN environment variable not set"
+        print(error_msg)
+        return {"statusCode": 500, "body": json.dumps("SNS_TOPIC_ARN not configured")}
+
+    # Get current timestamp
+    current_time = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+
+    # Prepare email notification
+    subject = "✅ EventBridge Schedule Triggered Successfully"
+
+    message = f"""
+Hello,
+
+Your EventBridge Scheduler has successfully triggered the Lambda function! 🎉
+
+Details:
+---------
+⏰ Trigger Time: {current_time}
+🔧 Function Name: {context.function_name}
+📝 Request ID: {context.request_id}
+🎯 Event Source: EventBridge Scheduler
+🌍 AWS Region: {os.environ.get('AWS_REGION', 'N/A')}
+
+Event Payload:
+{json.dumps(event, indent=2)}
+
+Status: ✅ Your EventBridge Schedule is working perfectly fine!
+
+---
+This is an automated email notification from your AWS Lambda function.
+    """
+
+    print(f"Attempting to publish to SNS topic: {sns_topic_arn}")
+    print(f"Subject: {subject}")
+    print(f"Message length: {len(message)} characters")
+
     try:
-        # Extract information from the event
-        environment = os.environ.get('ENVIRONMENT', 'unknown')
-        function_name = context.function_name
-        request_id = context.request_id
-        
-        logger.info(f"Environment: {environment}")
-        logger.info(f"Function Name: {function_name}")
-        logger.info(f"Request ID: {request_id}")
-        
-        # Your business logic here
-        result = execute_scheduled_task(event)
-        
-        logger.info(f"Task completed successfully: {result}")
-        
+        # Send email notification via SNS
+        response = sns_client.publish(TopicArn=sns_topic_arn, Subject=subject, Message=message)
+
+        print(f"✅ SNS Publish Response: {json.dumps(response, default=str)}")
+        print(f"✅ Email notification sent successfully!")
+        print(f"MessageId: {response['MessageId']}")
+        print(f"SNS Topic: {sns_topic_arn}")
+
         return {
-            'statusCode': 200,
-            'body': json.dumps({
-                'message': 'Scheduled task executed successfully',
-                'timestamp': datetime.utcnow().isoformat() + 'Z',
-                'environment': environment,
-                'requestId': request_id,
-                'result': result
-            })
+            "statusCode": 200,
+            "body": json.dumps(
+                {"message": "Email notification sent successfully", "messageId": response["MessageId"], "timestamp": current_time, "snsTopicArn": sns_topic_arn}
+            ),
         }
-        
+
+    except sns_client.exceptions.NotFoundException as e:
+        error_msg = f"❌ SNS Topic not found: {str(e)}"
+        print(error_msg)
+        return {"statusCode": 404, "body": json.dumps({"error": str(e), "message": "SNS Topic not found", "topicArn": sns_topic_arn})}
+
+    except sns_client.exceptions.AuthorizationErrorException as e:
+        error_msg = f"❌ Authorization error - Lambda doesn't have permission to publish to SNS: {str(e)}"
+        print(error_msg)
+        return {"statusCode": 403, "body": json.dumps({"error": str(e), "message": "Lambda lacks permission to publish to SNS topic", "topicArn": sns_topic_arn})}
+
     except Exception as e:
-        logger.error(f"Error executing scheduled task: {str(e)}", exc_info=True)
-        
-        return {
-            'statusCode': 500,
-            'body': json.dumps({
-                'message': 'Error executing scheduled task',
-                'error': str(e),
-                'timestamp': datetime.utcnow().isoformat() + 'Z'
-            })
-        }
+        error_msg = f"❌ Error sending email notification: {str(e)}"
+        print(error_msg)
+        print(f"Exception type: {type(e).__name__}")
+        import traceback
 
+        print(f"Traceback: {traceback.format_exc()}")
 
-def execute_scheduled_task(event):
-    """
-    Main business logic for the scheduled task.
-    Replace this with your actual implementation.
-    
-    Args:
-        event: The event data from EventBridge Scheduler
-        
-    Returns:
-        dict: Result of the task execution
-    """
-    logger.info("Executing scheduled task...")
-    
-    # Example task: Process some data
-    # Replace this with your actual business logic
-    processed_items = []
-    
-    for i in range(5):
-        item = {
-            'id': f'item-{i}',
-            'status': 'processed',
-            'timestamp': datetime.utcnow().isoformat() + 'Z'
-        }
-        processed_items.append(item)
-        logger.debug(f"Processed item: {item}")
-    
-    result = {
-        'task': 'scheduled_processing',
-        'items_processed': len(processed_items),
-        'status': 'completed',
-        'items': processed_items
-    }
-    
-    return result
-
-
-# For local testing
-if __name__ == "__main__":
-    # Simulate Lambda context
-    class MockContext:
-        def __init__(self):
-            self.function_name = "test-function"
-            self.request_id = "test-request-123"
-    
-    # Test event from EventBridge Scheduler
-    test_event = {
-        "version": "0",
-        "id": "test-event-id-123",
-        "detail-type": "Scheduled Event",
-        "source": "aws.scheduler",
-        "time": datetime.utcnow().isoformat() + 'Z',
-        "region": "us-east-1",
-        "resources": []
-    }
-    
-    # Execute handler
-    response = handler(test_event, MockContext())
-    print(json.dumps(response, indent=2))
+        return {"statusCode": 500, "body": json.dumps({"error": str(e), "errorType": type(e).__name__, "message": "Failed to send email notification"})}
