@@ -16,7 +16,7 @@ on:
       deploy_to_usw2:
         description: 'Deploy to us-west-2 region'
         required: true
-        default: true
+        default: false
         type: boolean
 
 permissions:
