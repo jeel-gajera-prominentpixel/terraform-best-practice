@@ -36,14 +36,11 @@ module "eventbridge" {
   source  = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-eventbridge-wrapper?ref=develop"
 
   create_bus = false 
-  create = {
-    role = false
-  }
 
     schedules = {
-    lambda-every-2-minutes = {
-      description         = "Trigger Lambda function every 2 minutes"
-      schedule_expression = "rate(2 minutes)"
+    lambda-every-12-hours = {
+      description         = "Trigger Lambda function every 12 hours"
+      schedule_expression = "rate(12 hours)"
       timezone            = "UTC"
       
       flexible_time_window = {
@@ -55,19 +52,6 @@ module "eventbridge" {
       
     }
 
-    lambda-every-1-minutes = {
-      description         = "Trigger Lambda function every 1 minutes"
-      schedule_expression = "rate(1 minutes)"
-      timezone            = "UTC"
-      
-      flexible_time_window = {
-        mode = "OFF"
-      }
-
-      arn      = module.lambda_function.lambda_function_arn
-      role_arn = module.eventbridge_scheduler_role.iam_role_arn
-      
-    }
   }
 
   tags = {
