@@ -38,9 +38,9 @@ module "eventbridge" {
   create_bus = false 
 
     schedules = {
-    lambda-every-12-hours = {
-      description         = "Trigger Lambda function every 12 hours"
-      schedule_expression = "rate(12 hours)"
+    lambda-every-1-hours = {
+      description         = "Trigger Lambda function every 1 hours"
+      schedule_expression = "rate(1 hours)"
       timezone            = "UTC"
       
       flexible_time_window = {
