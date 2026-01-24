@@ -141,3 +141,29 @@ variable "lambda_handler" {
   description = "Lambda handler name"
   default     = "lambda_function.lambda_handler"
 }
+
+### sns ###
+
+variable "sns_display_name" {
+  type        = string
+  description = "The display name for the SNS topic"
+  default     = "terraform_sns"
+}
+
+variable "sns_enable_default_topic_policy" {
+  type        = bool
+  description = "Specifies whether to enable the default topic policy."
+  default     = true
+}
+
+variable "sns_subscription_protocol" {
+  type        = string
+  description = "SNS subscription protocol."
+  default     = "email"
+}
+
+variable "sns_subscription_email_endpoint" {
+  type        = string
+  description = "SNS subscription email endpoint."
+  default     = "jeel.gajera@prominentpixel.com"
+}
