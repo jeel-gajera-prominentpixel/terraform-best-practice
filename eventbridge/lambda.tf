@@ -45,7 +45,7 @@ module "lambda_function" {
   environment_variables = {
     ENVIRONMENT = "poc"
     LOG_LEVEL   = "INFO"
-    SNS_TOPIC_ARN = module.sns.topic_arn
+    # SNS_TOPIC_ARN = module.sns.topic_arn
   }
 
   tags = {
