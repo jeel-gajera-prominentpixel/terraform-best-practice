@@ -26,6 +26,11 @@ module "lambda_invoke_policy" {
         Resource = [module.lambda_function.lambda_function_arn,"${module.lambda_function.lambda_function_arn}/*"]
       },
       {
+        Effect   = "Allow"
+        Action   = "cases:SearchCases"
+        Resource = ["arn:aws:cases:us-east-1:501046919017:domain/*/field/*"]
+      },
+      {
         Effect= "Allow",
         Action= "sns:Publish",
         Resource= "arn:aws:sns:us-east-1:501046919017:jg-sns-terraform_sns-use1-dev"
