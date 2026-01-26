@@ -28,7 +28,7 @@ module "lambda_invoke_policy" {
       {
         Effect   = "Allow"
         Action   = "cases:SearchCases"
-        Resource = ["arn:aws:cases:us-east-1:501046919017:domain/*/field/*"]
+        Resource = ["arn:aws:cases:us-east-1:501046919017:domain/88d412d4-ea58-46be-8843-2f59bd0dc3a7/field/*"]
       },
       {
         Effect= "Allow",
