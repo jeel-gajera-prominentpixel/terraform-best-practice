@@ -1,8 +1,6 @@
 module "cloudfront" {
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-cloudfront/wrappers?ref=develop"
 
-  items = {
-    main = {
       enabled             = true
       comment             = var.comment
       default_root_object = "index.html"
@@ -27,7 +25,5 @@ module "cloudfront" {
             forward = "none"
           }
         }
-      }
-    }
   }
 }
