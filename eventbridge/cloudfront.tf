@@ -11,12 +11,12 @@ module "cloudfront" {
       origin = {
         s3_origin = {
           domain_name = data.aws_s3_bucket.terraform_multi_region_infra_bucket.bucket_domain_name
-          origin_id   = var.cloudfront_s3_origin_id
+          origin_id   = var.cloudfront_origin_id
         }
       }
 
       default_cache_behavior = {
-        target_origin_id       = var.cloudfront_s3_origin_id
+        target_origin_id       = var.cloudfront_origin_id
         viewer_protocol_policy = "redirect-to-https"
         allowed_methods        = ["GET", "HEAD"]
         cached_methods         = ["GET", "HEAD"]
