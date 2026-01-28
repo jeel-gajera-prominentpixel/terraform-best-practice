@@ -4,7 +4,7 @@ module "cloudfront" {
       enabled             = true
       comment             = var.comment
       default_root_object = "index.html"
-      tags                = local.tags
+      is_ipv6_enabled     = var.is_ipv6_enabled
 
       origin = {
         s3_origin = {
@@ -15,16 +15,16 @@ module "cloudfront" {
 
       custom_error_response = [
         {
-          error_code            = 404
-          response_code         = 404
-          response_page_path    = "/index.html"
-          error_caching_min_ttl = 0
-        },
-        {
           error_code            = 403
           response_code         = 403
           response_page_path    = "/index.html"
-          error_caching_min_ttl = 0
+          error_caching_min_ttl = 10
+        },
+        {
+          error_code            = 404
+          response_code         = 404
+          response_page_path    = "/index.html"
+          error_caching_min_ttl = 10
         }
       ]
 
@@ -40,5 +40,7 @@ module "cloudfront" {
             forward = "none"
           }
         }
-  }
+      }
+
+      tags                = local.tags
 }

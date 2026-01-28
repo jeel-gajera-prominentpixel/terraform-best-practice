@@ -53,3 +53,9 @@ variable "cloudfront_distribution_name" {
   type        = string
   default     = "CloverHealth Distribution"
 }
+
+variable "is_ipv6_enabled" {
+  description = "Whether the IPv6 is enabled for the distribution."
+  type        = bool
+  default     = true
+}
