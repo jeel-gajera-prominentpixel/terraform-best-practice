@@ -1,9 +1,9 @@
 module "cloudfront" {
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-cloudfront/wrappers?ref=develop"
 
-      enabled             = true
+      enabled             = var.enabled
       comment             = var.comment
-      default_root_object = "index.html"
+      default_root_object = var.default_root_object
       is_ipv6_enabled     = var.is_ipv6_enabled
 
       origin = {

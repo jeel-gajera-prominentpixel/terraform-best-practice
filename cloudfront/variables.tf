@@ -36,6 +36,17 @@ variable "repo_url" {
   default     = "https://github.com/jeel-gajera-prominentpixel/terraform-best-practice"
 }
 
+variable "enabled" {
+  description = "Whether the distribution is enabled to accept end user requests for content."
+  type        = bool
+  default     = true
+}
+
+variable "default_root_object" {
+  description = "The object that you want CloudFront to return (for example, index.html) when an end user requests the root URL."
+  type        = string
+  default     = "index.html"
+}
 
 variable "comment" {
   description = "Any comments you want to include about the distribution."
