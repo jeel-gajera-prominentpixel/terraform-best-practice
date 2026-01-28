@@ -1,5 +1,5 @@
 module "cloudfront" {
-  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-cloudfront/wrappers?ref=develop"
+  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-cloudfront-wrappers?ref=develop"
 
       enabled             = var.enabled
       comment             = var.comment
