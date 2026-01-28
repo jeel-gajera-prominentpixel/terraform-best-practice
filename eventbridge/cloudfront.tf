@@ -10,7 +10,7 @@ module "cloudfront" {
 
       origin = {
         s3_origin = {
-          domain_name = "${data.terraform_multi_region_infra_bucket.id}.s3.${var.region}.amazonaws.com"
+          domain_name = data.aws_s3_bucket.terraform_multi_region_infra_bucket.bucket_domain_name
           origin_id   = var.cloudfront_s3_origin_id
         }
       }
