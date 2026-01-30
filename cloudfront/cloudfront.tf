@@ -8,7 +8,7 @@ module "cloudfront" {
       is_ipv6_enabled     = var.is_ipv6_enabled
 
         origin_access_control = {
-          data.aws_s3_bucket.terraform_multi_region_infra_bucket.s3_bucket_id = {
+          data.aws_s3_bucket.terraform_multi_region_infra_bucket.id = {
             description      = "Origin Access Control for S3"
             origin_type      = "s3"
             signing_behavior = "always"
@@ -20,7 +20,7 @@ module "cloudfront" {
         s3_origin = {
           domain_name = data.aws_s3_bucket.terraform_multi_region_infra_bucket.bucket_domain_name
           origin_id   = var.cloudfront_origin_id
-          origin_access_control_key = data.aws_s3_bucket.terraform_multi_region_infra_bucket.s3_bucket_id
+          origin_access_control_key = data.aws_s3_bucket.terraform_multi_region_infra_bucket.id
         }
       }
 
