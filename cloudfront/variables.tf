@@ -51,13 +51,13 @@ variable "default_root_object" {
 variable "comment" {
   description = "Any comments you want to include about the distribution."
   type        = string
-  default     = "Comment for Cloudfront"
+  default     = "This cloudfront is for testing purpose only."
 }
 
 variable "cloudfront_origin_id" {
     description = "A unique identifier of s3 bucket used in cache"
   type        = string
-  default     = "s3-origin-id"
+  default     = "CloverHealth-cloudfront-origin"
 }
 variable "cloudfront_distribution_name" {
     description = "A unique identifier cloudfront"
