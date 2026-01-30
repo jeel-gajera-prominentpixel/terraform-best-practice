@@ -24,6 +24,10 @@ variable "prefix_company" {
   description = "Company prefix"
 }
 
+variable "is_primary" {
+  type = bool
+}
+
 
 variable "company" {
   type        = string
