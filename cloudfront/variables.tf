@@ -62,7 +62,7 @@ variable "cloudfront_origin_id" {
 variable "cloudfront_distribution_name" {
     description = "A unique identifier cloudfront"
   type        = string
-  default     = "CloverHealth Distribution"
+  default     = "CloverHealth Distribution for agent workspace"
 }
 
 variable "is_ipv6_enabled" {
