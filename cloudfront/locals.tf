@@ -48,6 +48,12 @@ locals {
   }
   
   origin_access_control = {
+    "s3_bucket_1" = {
+      description      = "Origin Access Control for S3"
+      origin_type      = "s3"
+      signing_behavior = "always"
+      signing_protocol = "sigv4"
+    }
     "${data.aws_s3_bucket.terraform_multi_region_infra_bucket.id}" = {
       description      = "Origin Access Control for S3"
       origin_type      = "s3"
