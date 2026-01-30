@@ -77,7 +77,7 @@ locals {
     }
     "${data.aws_s3_bucket.cfn_bucket.id}" = {
       domain_name = data.aws_s3_bucket.cfn_bucket.bucket_domain_name
-      origin_id   = var.cloudfront_origin_id
+      origin_id   = "${data.aws_s3_bucket.cfn_bucket.id}"
       origin_access_control_key = "${data.aws_s3_bucket.cfn_bucket.id}"
     }
   }
@@ -110,6 +110,16 @@ locals {
       }
     }
   }
+
+  ordered_cache_behavior = [
+    {
+      path_pattern               = "/api/v1/*"
+      target_origin_id           = "${data.aws_s3_bucket.cfn_bucket.id}"
+      viewer_protocol_policy     = "redirect-to-https"
+      allowed_methods            = ["GET", "HEAD"]
+    }
+  ]
+
   restrictions = {
     geo_restriction = {
       restriction_type = "none"
