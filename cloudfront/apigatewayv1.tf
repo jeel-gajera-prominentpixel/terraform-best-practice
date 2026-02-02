@@ -10,12 +10,14 @@ module "apigv1" {
   root_lambda_arn              = module.lambda_function.lambda_function_arn
   root_integration_http_method = "POST"
   root_integration_type        = "AWS_PROXY"
+  status_code                  = var.root_status_code
   resource_paths = {
     "{proxy+}" = {
       lambda_arn              = module.lambda_function.lambda_function_arn
       http_method             = "ANY"
       integration_http_method = "POST"
       type                    = "AWS_PROXY"
+      status_code             = "200"
     }
   }
   tags = local.tags
