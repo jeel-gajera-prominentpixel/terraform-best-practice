@@ -19,4 +19,5 @@ module "apigv1" {
     }
   }
   tags = local.tags
+  depends_on = [ module.lambda_function ]
 }
