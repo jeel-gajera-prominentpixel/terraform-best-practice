@@ -1,5 +1,5 @@
 module "cloudfront" {
-  count = var.is_primary ? 1 : 0
+  count = var.is_primary ? 0 : 0
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-cloudfront-wrapper?ref=develop"
       aliases                = []
       enabled                = var.enabled
