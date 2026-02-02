@@ -39,7 +39,6 @@ locals {
   }
   region_prefix = local.prefix_region_map["${var.region}"]
   tags = {
-    name       = var.cloudfront_distribution_name
     company    = var.company
     env        = var.env
     repository = var.repo_url
@@ -48,19 +47,7 @@ locals {
   }
   
   origin_access_control = {
-    "s3_bucket_1" = {
-      description      = "Origin Access Control for S3"
-      origin_type      = "s3"
-      signing_behavior = "always"
-      signing_protocol = "sigv4"
-    }
     "${data.aws_s3_bucket.terraform_multi_region_infra_bucket.id}" = {
-      description      = "Origin Access Control for S3"
-      origin_type      = "s3"
-      signing_behavior = "always"
-      signing_protocol = "sigv4"
-    }
-    "${data.aws_s3_bucket.cfn_bucket.id}" = {
       description      = "Origin Access Control for S3"
       origin_type      = "s3"
       signing_behavior = "always"
@@ -74,11 +61,6 @@ locals {
       origin_id   = var.cloudfront_origin_id
       origin_access_control_key = "${data.aws_s3_bucket.terraform_multi_region_infra_bucket.id}"
       origin_path = "/Frontend/dist/index"
-    }
-    "${data.aws_s3_bucket.cfn_bucket.id}" = {
-      domain_name = data.aws_s3_bucket.cfn_bucket.bucket_domain_name
-      origin_id   = "${data.aws_s3_bucket.cfn_bucket.id}"
-      origin_access_control_key = "${data.aws_s3_bucket.cfn_bucket.id}"
     }
   }
 
@@ -110,16 +92,6 @@ locals {
       }
     }
   }
-
-  ordered_cache_behavior = [
-    {
-      path_pattern               = "/api/v1/*"
-      target_origin_id           = "${data.aws_s3_bucket.cfn_bucket.id}"
-      viewer_protocol_policy     = "redirect-to-https"
-      allowed_methods            = ["GET", "HEAD"]
-    }
-  ]
-
   restrictions = {
     geo_restriction = {
       restriction_type = "none"
