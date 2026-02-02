@@ -18,7 +18,7 @@ module "lambda_function" {
   create_role   = true
   publish       = true
   
-  local_existing_package = "../lambda_code/lambda_node_function.zip"
+  local_existing_package = "${path.module}/lambda_code/lambda_node_function.zip"
   ignore_source_code_hash = true
   environment_variables = {}
 
