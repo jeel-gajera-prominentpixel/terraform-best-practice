@@ -74,3 +74,9 @@ variable "is_ipv6_enabled" {
   type        = bool
   default     = true
 }
+
+variable "lambda_name" {
+  type        = string
+  description = "Lambda name"
+  default     = "public-lambda"
+}

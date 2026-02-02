@@ -18,5 +18,5 @@ module "apigv1" {
       type                    = "AWS_PROXY"
     }
   }
-  tags = var.tags
+  tags = local.tags
 }

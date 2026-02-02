@@ -15,6 +15,5 @@ module "cloudfront" {
       origin                 = local.origin
       custom_error_response  = local.custom_error_response
       default_cache_behavior = local.default_cache_behavior
-      ordered_cache_behavior = local.ordered_cache_behavior
       tags                   = merge( local.tags, { name = var.cloudfront_distribution_name } )
 }
