@@ -1,25 +1,25 @@
 module "apigv1" {
-  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-apigwv1-wrapper?ref=develop"
+  source                       = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-apigwv1-wrapper?ref=develop"
 
-  name        = "jg-example-apiv1-rest"
-  description = "REST API for jg-example-apiv1-rest"
+  name                         = "jg-example-apiv1-rest"
+  description                  = "test desc"
   authorization                = "NONE"
-  rest_api_endpoint_type = "REGIONAL"
-
-  gateway_integration_type = "AWS_PROXY"
-  integration_http_method  = "POST"
-  integration_uri          = module.lambda_function.lambda_function_arn
-
-  api_resources = {
-    proxy = {
-      path_part   = "{proxy+}"
-      http_method = "ANY"
-      uri         = module.lambda_function.lambda_function_arn
+  types                        = "REGIONAL"
+  stage_name                   = "dev"
+  resource_root_path           = "ANY"
+  root_lambda_arn              = module.lambda_function.lambda_function_arn
+  root_integration_http_method = "POST"
+  root_integration_type        = "AWS_PROXY"
+  root_status_code             = "200"
+  resource_paths = {
+    "{proxy+}" = {
+      lambda_arn              = module.lambda_function.lambda_function_arn
+      http_method             = "ANY"
+      integration_http_method = "POST"
+      type                    = "AWS_PROXY"
+      status_code             = "200"
     }
   }
-
-  rest_api_stage_name = "dev"
-  tags                = local.tags
-
-  depends_on = [module.lambda_function]
+  tags = local.tags
+  depends_on = [ module.lambda_function ]
 }
