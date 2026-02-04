@@ -3,7 +3,7 @@ module "apigv1" {
 
   name        = "jg-example-apiv1-rest"
   description = "REST API for jg-example-apiv1-rest"
-
+  authorization                = "NONE"
   rest_api_endpoint_type = "REGIONAL"
 
   gateway_integration_type = "AWS_PROXY"
