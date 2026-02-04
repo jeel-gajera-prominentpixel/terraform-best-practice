@@ -1,0 +1,128 @@
+# module "apigv1" {
+#   source                       = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+
+#   name                         = "jg-example-apiv1-rest"
+#   description                  = "test desc"
+#   authorization                = "NONE"
+#   types                        = "REGIONAL"
+#   stage_name                   = "dev"
+#   resource_paths = {
+#     "/" = { create_method = false }
+#   }
+#   tags = local.tags
+#   depends_on = [ module.lambda_function ]
+
+# }
+
+# 1. Create the REST API and the Stage
+module "backend_api" {
+  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  # create_api    = true # <-- MUST BE UNCOMMENTED TO CREATE THE API
+  name          = "jg-example-apiv1-rest-using-smb-module"
+  description   = "API Gateway for Backend Application. REST API"
+  authorization = "NONE"
+  types         = "REGIONAL"
+  # Stage and Deployment
+  stage_name = var.env
+  # create_method = true # <-- MUST BE UNCOMMENTED TO CREATE THE DEPLOYMENT/STAGE
+  # Logging
+  # enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
+  resource_paths = {
+    "/" = { create_method = false }
+  }
+  # Tags
+  tags = local.tags
+}
+
+# module "backend_api_resource" {
+#   source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+#   description           = "API Gateway for Backend Application. REST API"
+#   create_api            = false
+#   rest_api_id           = module.backend_api.apigatewayv1_api_id
+#   create_child_resource = true
+#   resource_paths = {
+#     "{proxy+}" = {
+#       create_method = false
+#       parent_id     = data.aws_api_gateway_resource.backend_resource.id
+#     }
+#   }
+#   tags = local.tags
+
+# }
+
+# # 2. Configure the Root Resource (/) with ANY method and Lambda Proxy Integration
+# module "root_backend_api_method" {
+#   depends_on  = [module.application_backend_lambda, module.backend_api]
+#   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+#   description = "API Gateway for Backend Application. REST API"
+#   # Flag to skip API creation/stage creation since it's done in module "backend_api"
+#   create_api            = false
+#   create_child_resource = false
+#   create_method         = true # Re-deploy to include this method
+#   # IDs from the created API
+#   rest_api_id            = module.backend_api.apigatewayv1_api_id
+#   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
+#   resource_paths = {
+#     "/" = {
+#       resource_id             = data.aws_api_gateway_resource.chat_proxy_resource.id
+#       create_method           = true
+#       lambda_arn              = module.application_backend_lambda.lambda_function_arn
+#       http_method             = "ANY"
+#       integration_http_method = "POST"
+#       type                    = "AWS_PROXY"
+#       authorization           = "NONE"
+#       add_invoke              = true
+#       authorization           = "NONE"
+#       authorizer_id           = null
+#       # FIX: Must be explicitly included for the wrapper
+#       request_parameters     = {}
+#       integration_parameters = {}
+#     }
+#   }
+#   tags = local.tags
+# }
+
+
+
+# # 3. Add CORS (OPTIONS) Method on the Root Resource
+# module "root_backend_api_cors_method" {
+#   depends_on = [module.backend_api]
+#   source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+
+#   create_api            = false
+#   create_child_resource = false
+#   create_method         = true # Trigger deployment/stage update
+#   description           = "API Gateway for Backend Application. REST API"
+
+#   rest_api_id            = module.backend_api.apigatewayv1_api_id
+#   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
+
+#   resource_paths = {
+#     "/" = {
+#       resource_id   = data.aws_api_gateway_resource.root_resource.id
+#       create_method = true
+
+#       lambda_arn              = null
+#       http_method             = "OPTIONS"
+#       integration_http_method = "ANY"
+#       type                    = "MOCK"
+#       authorization           = "NONE"
+#       add_invoke              = false
+
+#       # FIX: Must be explicitly included for the wrapper
+#       request_parameters = {}
+
+#       # CORS Headers 
+#       integration_response_configuration = {
+#         status_code = "200"
+#         response_parameters = {
+#           "method.response.header.Access-Control-Allow-Headers" : "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+#           "method.response.header.Access-Control-Allow-Methods" : "'*'",
+#           "method.response.header.Access-Control-Allow-Origin" : "'*'"
+#         }
+#       }
+#     }
+#   }
+#   tags = local.tags
+# }
+ 
