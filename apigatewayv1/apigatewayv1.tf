@@ -22,8 +22,8 @@ module "apigv1" {
 
   api_resources = {
     "{proxy+}" = {
-      path_part   = "health"
-      http_method = "GET"
+      path_part   = "{proxy+}"
+      http_method = "ANY"
       uri         = module.lambda_function.lambda_function_arn
     }
 
