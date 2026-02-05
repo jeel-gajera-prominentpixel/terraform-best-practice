@@ -277,7 +277,7 @@ module "proxy_api_cors_method" {
 
   # Method response configuration (separate parameter)
   method_response_params = {
-    "/" = {
+    "{proxy+}" = {
       status_code = "200"
       response_parameters = {
         "method.response.header.Access-Control-Allow-Headers" = true
