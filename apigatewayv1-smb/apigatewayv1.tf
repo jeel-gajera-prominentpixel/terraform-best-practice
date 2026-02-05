@@ -20,21 +20,21 @@ module "backend_api" {
   tags = local.tags
 }
 
-# module "backend_api_resource" {
-#   source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
-#   description           = "API Gateway for Backend Application. REST API"
-#   create_api            = false
-#   rest_api_id           = module.backend_api.apigatewayv1_api_id
-#   create_child_resource = true
-#   resource_paths = {
-#     "{proxy+}" = {
-#       create_method = false
-#       parent_id     = data.aws_api_gateway_resource.backend_resource.id
-#     }
-#   }
-#   tags = local.tags
+module "backend_api_resource" {
+  source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  description           = "API Gateway for Backend Application. REST API"
+  create_api            = false
+  rest_api_id           = module.backend_api.apigatewayv1_api_id
+  create_child_resource = true
+  resource_paths = {
+    "{proxy+}" = {
+      create_method = false
+      parent_id     = data.aws_api_gateway_resource.backend_resource.id
+    }
+  }
+  tags = local.tags
 
-# }
+}
 
 # # 2. Configure the Root Resource (/) with ANY method and Lambda Proxy Integration
 # module "root_backend_api_method" {
