@@ -7,7 +7,7 @@ module "backend_api" {
   authorization = "NONE"
   types         = "REGIONAL"
   # Stage and Deployment
-  stage_name = var.env
+  stage_name = var.stage_name
   # create_method = true # <-- MUST BE UNCOMMENTED TO CREATE THE DEPLOYMENT/STAGE
   # Logging
   # enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
@@ -70,7 +70,7 @@ module "root_backend_api_method" {
 
 # 2.2 Configure the Root Resource (/) with ANY method and Lambda Proxy Integration
 module "backend_api_method" {
-  depends_on  = [module.lambda_function, module.backend_api]
+  depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
   description = "API Gateway for Backend Application. REST API"
   # Flag to skip API creation/stage creation since it's done in module "backend_api"
@@ -81,7 +81,7 @@ module "backend_api_method" {
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
   resource_paths = {
-    "/" = {
+    "{proxy+}" = {
       resource_id             = data.aws_api_gateway_resource.chat_proxy_resource.id
       create_method           = true
       lambda_arn              = module.lambda_function.lambda_function_arn

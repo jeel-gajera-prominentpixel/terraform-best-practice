@@ -80,3 +80,8 @@ variable "lambda_name" {
   description = "Lambda name"
   default     = "apigatewayv1-test-smb-module"
 }
+
+variable "stage_name" {
+  type        = string
+  description = "stage_name"
+}
