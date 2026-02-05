@@ -82,7 +82,7 @@ variable "lambda_name" {
 }
 
 variable "stage_name" {
-  type        = string
   description = "stage_name"
-  default = "defaule"
+  type        = string
+  default = "default"
 }

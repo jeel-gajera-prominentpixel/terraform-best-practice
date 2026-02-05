@@ -1,7 +1,7 @@
 # 1. Create the REST API and the Stage
 module "backend_api" {
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
-  # create_api    = true # <-- MUST BE UNCOMMENTED TO CREATE THE API
+  create_api    = true # <-- MUST BE UNCOMMENTED TO CREATE THE API
   name          = "jg-example-apiv1-rest-using-smb-module"
   description   = "API Gateway for Backend Application. REST API"
   authorization = "NONE"
@@ -44,7 +44,7 @@ module "root_backend_api_method" {
   # Flag to skip API creation/stage creation since it's done in module "backend_api"
   create_api            = false
   create_child_resource = false
-  create_method         = true # Re-deploy to include this method
+  create_method         = false # Re-deploy to include this method
   # IDs from the created API
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
@@ -76,7 +76,7 @@ module "backend_api_method" {
   # Flag to skip API creation/stage creation since it's done in module "backend_api"
   create_api            = false
   create_child_resource = false
-  create_method         = true # Re-deploy to include this method
+  create_method         = false # Re-deploy to include this method
   # IDs from the created API
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
