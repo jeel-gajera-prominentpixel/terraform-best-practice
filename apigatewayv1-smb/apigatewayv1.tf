@@ -112,7 +112,7 @@ module "root_backend_api_cors_method" {
 
   create_api              = false
   create_child_resource   = false
-  create_method           = true
+  create_method           = false
   description             = "API Gateway for Backend Application. REST API"
   stage_name              = var.stage_name
   rest_api_id             = module.backend_api.apigatewayv1_api_id
@@ -131,6 +131,7 @@ module "root_backend_api_cors_method" {
       request_parameters      = {}
       integration_parameters  = {}
       
+      # Integration response embedded in resource_paths
       integration_response_configuration = {
         status_code = "200"
         response_parameters = {
@@ -142,7 +143,7 @@ module "root_backend_api_cors_method" {
     }
   }
 
-  # NEW: Add method response configuration
+  # Method response configuration (separate parameter)
   method_response_params = {
     "/" = {
       status_code = "200"
