@@ -131,6 +131,15 @@ module "backend_api_method" {
       integration_parameters = {}
     }
   }
+  method_response_params = {
+    "/" = {
+      status_code = "200"
+      response_parameters = {}
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
+  }
   tags = local.tags
 }
 
