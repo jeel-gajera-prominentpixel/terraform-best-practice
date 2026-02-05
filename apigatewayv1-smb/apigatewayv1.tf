@@ -149,7 +149,7 @@ module "ccv_backend_api_method" {
   stage_name = var.stage_name
   resource_paths = {
     "ccv" = {
-      resource_id             = module.ccv_backend_api_resource.apigatewayv1_root_resource_id
+      resource_id             = data.aws_api_gateway_resource.ccv_resource.id
       create_method           = true
       lambda_arn              = module.lambda_function.lambda_function_arn
       http_method             = "ANY"

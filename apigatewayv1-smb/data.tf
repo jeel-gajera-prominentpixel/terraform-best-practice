@@ -14,3 +14,8 @@ data "aws_api_gateway_resource" "chat_proxy_resource" {
   depends_on  = [module.backend_api_resource]
 }
  
+data "aws_api_gateway_resource" "ccv_resource" {
+  rest_api_id = module.backend_api.apigatewayv1_api_id
+  path        = "/ccv"
+  depends_on  = [module.backend_api_resource]
+}
