@@ -85,7 +85,7 @@ module "root_backend_api_cors_method" {
 
   resource_paths = {
     "/" = {
-      resource_id   = data.aws_api_gateway_resource.backend_api.id
+      resource_id   = data.aws_api_gateway_resource.backend_resource.id
       create_method = true
 
       lambda_arn              = null
