@@ -112,7 +112,7 @@ module "root_backend_api_cors_method" {
 
   create_api              = false
   create_child_resource   = false
-  create_method           = false # Trigger deployment/stage update
+  create_method           = false  # <-- Change this to true to deploy
   description             = "API Gateway for Backend Application. REST API"
   stage_name              = var.stage_name
   rest_api_id             = module.backend_api.apigatewayv1_api_id
@@ -130,9 +130,9 @@ module "root_backend_api_cors_method" {
       authorization           = "NONE"
       add_invoke              = false
 
-      # FIX: Must be explicitly included for the wrapper
-      request_parameters = {}
-
+      request_parameters     = {}
+      integration_parameters = {}  # <-- ADD THIS (you had it in comments as FIX)
+      
       # CORS Headers 
       integration_response_configuration = {
         status_code = "200"
