@@ -135,37 +135,37 @@ module "backend_api_method" {
 }
 
 # 2.3 Configure the Resource with ANY method and Lambda Proxy Integration
-# module "ccv_backend_api_method" {
-#   depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
-#   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
-#   description = "API Gateway for Backend Application. REST API"
-#   # Flag to skip API creation/stage creation since it's done in module "backend_api"
-#   create_api            = false
-#   create_child_resource = false
-#   create_method         = true # Re-deploy to include this method
-#   # IDs from the created API
-#   rest_api_id            = module.backend_api.apigatewayv1_api_id
-#   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
-#   stage_name = var.stage_name
-#   resource_paths = {
-#     "ccv" = {
-#       resource_id             = module.ccv_backend_api_resource.apigatewayv1_root_resource_id
-#       create_method           = true
-#       lambda_arn              = module.lambda_function.lambda_function_arn
-#       http_method             = "ANY"
-#       integration_http_method = "POST"
-#       type                    = "AWS_PROXY"
-#       authorization           = "NONE"
-#       add_invoke              = true
-#       authorization           = "NONE"
-#       authorizer_id           = null
-#       # FIX: Must be explicitly included for the wrapper
-#       request_parameters     = {}
-#       integration_parameters = {}
-#     }
-#   }
-#   tags = local.tags
-# }
+module "ccv_backend_api_method" {
+  depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
+  source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  description = "API Gateway for Backend Application. REST API"
+  # Flag to skip API creation/stage creation since it's done in module "backend_api"
+  create_api            = false
+  create_child_resource = false
+  create_method         = true # Re-deploy to include this method
+  # IDs from the created API
+  rest_api_id            = module.backend_api.apigatewayv1_api_id
+  rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
+  stage_name = var.stage_name
+  resource_paths = {
+    "ccv" = {
+      resource_id             = module.ccv_backend_api_resource.apigatewayv1_root_resource_id
+      create_method           = true
+      lambda_arn              = module.lambda_function.lambda_function_arn
+      http_method             = "ANY"
+      integration_http_method = "POST"
+      type                    = "AWS_PROXY"
+      authorization           = "NONE"
+      add_invoke              = true
+      authorization           = "NONE"
+      authorizer_id           = null
+      # FIX: Must be explicitly included for the wrapper
+      request_parameters     = {}
+      integration_parameters = {}
+    }
+  }
+  tags = local.tags
+}
 
 # 3. Add CORS (OPTIONS) Method on the Root Resource
 module "root_backend_api_cors_method" {
