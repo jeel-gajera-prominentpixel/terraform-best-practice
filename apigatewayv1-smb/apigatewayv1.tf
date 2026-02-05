@@ -25,7 +25,9 @@ module "backend_api_resource" {
   description           = "API Gateway for Backend Application. REST API"
   create_api            = false
   rest_api_id           = module.backend_api.apigatewayv1_api_id
-  create_child_resource = true
+  create_child_resource = true  
+  stage_name = var.stage_name
+
   resource_paths = {
     "{proxy+}" = {
       create_method = false
@@ -48,6 +50,7 @@ module "root_backend_api_method" {
   # IDs from the created API
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
+  stage_name = var.stage_name
   resource_paths = {
     "/" = {
       resource_id             = data.aws_api_gateway_resource.backend_resource.id
@@ -80,6 +83,7 @@ module "backend_api_method" {
   # IDs from the created API
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
+  stage_name = var.stage_name
   resource_paths = {
     "{proxy+}" = {
       resource_id             = data.aws_api_gateway_resource.chat_proxy_resource.id
