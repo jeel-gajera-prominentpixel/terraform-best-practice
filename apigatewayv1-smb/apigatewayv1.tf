@@ -238,7 +238,7 @@ module "root_backend_api_cors_method" {
 }
  
 # 3.2 Add CORS (OPTIONS) Method on the proxy Resource
-module "root_backend_api_cors_method" {
+module "proxy_api_cors_method" {
   depends_on = [module.backend_api]
   source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
 
