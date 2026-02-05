@@ -8,7 +8,7 @@ module "backend_api" {
   types         = "REGIONAL"
   # Stage and Deployment
   stage_name = var.stage_name
-  # create_method = true # <-- MUST BE UNCOMMENTED TO CREATE THE DEPLOYMENT/STAGE
+  create_method = true # <-- MUST BE UNCOMMENTED TO CREATE THE DEPLOYMENT/STAGE
   # Logging
   # enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
   resource_paths = {
