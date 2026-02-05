@@ -28,7 +28,7 @@ jobs:
     name: Terraform-${{ inputs.action }}
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
-      WORKING_DIRECTORY: apigatewayv1
+      WORKING_DIRECTORY: apigatewayv1-smb
       ENVIRONMENTS_CONFIG_DIR: "../environment/apigateway/us-east-1/dev/input.tfvars"
       BACKEND_CONFIG_DIR: "../environment/apigateway/us-east-1/dev/backend.tfvars"
       AWS_REGION: us-east-1
@@ -43,7 +43,7 @@ jobs:
     needs: [deploy-use1]
     uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
     with:
-      WORKING_DIRECTORY: apigatewayv1
+      WORKING_DIRECTORY: apigatewayv1-smb
       ENVIRONMENTS_CONFIG_DIR: "../environment/apigateway/us-west-2/dev/input.tfvars"
       BACKEND_CONFIG_DIR: "../environment/apigateway/us-west-2/dev/backend.tfvars"
       AWS_REGION: us-west-2

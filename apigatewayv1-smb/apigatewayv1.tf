@@ -13,11 +13,7 @@ module "backend_api" {
   # enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
   resource_paths = {
     "/" = { 
-      create_method           = false     
-      http_method             = "ANY"        
-      integration_http_method = "POST"       
-      lambda_arn              = ""           
-      type                    = "AWS_PROXY"     
+      create_method           = false   
       }
   }
   # Tags
