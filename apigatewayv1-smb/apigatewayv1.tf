@@ -1,19 +1,3 @@
-# module "apigv1" {
-#   source                       = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
-
-#   name                         = "jg-example-apiv1-rest"
-#   description                  = "test desc"
-#   authorization                = "NONE"
-#   types                        = "REGIONAL"
-#   stage_name                   = "dev"
-#   resource_paths = {
-#     "/" = { create_method = false }
-#   }
-#   tags = local.tags
-#   depends_on = [ module.lambda_function ]
-
-# }
-
 # 1. Create the REST API and the Stage
 module "backend_api" {
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
@@ -28,7 +12,13 @@ module "backend_api" {
   # Logging
   # enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
   resource_paths = {
-    "/" = { create_method = false }
+    "/" = { 
+      create_method = false
+      http_method             = "ANY"              
+      integration_http_method = "POST"             
+      lambda_arn              = null               
+      type                    = "AWS_PROXY"
+      }
   }
   # Tags
   tags = local.tags
