@@ -251,7 +251,7 @@ module "proxy_api_cors_method" {
   rest_api_execution_arn  = module.backend_api.apigatewayv1_api_execution_arn
 
   resource_paths = {
-    "/" = {
+    "{proxy+}" = {
       resource_id             = data.aws_api_gateway_resource.chat_proxy_resource.id
       create_method           = true
       lambda_arn              = null
