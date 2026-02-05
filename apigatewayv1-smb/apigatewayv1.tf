@@ -109,7 +109,7 @@ module "backend_api_method" {
   # Flag to skip API creation/stage creation since it's done in module "backend_api"
   create_api            = false
   create_child_resource = false
-  create_method         = true # Re-deploy to include this method
+  create_method         = false # Re-deploy to include this method
   # IDs from the created API
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
