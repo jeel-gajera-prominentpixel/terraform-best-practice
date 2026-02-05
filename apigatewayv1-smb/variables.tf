@@ -78,5 +78,5 @@ variable "is_ipv6_enabled" {
 variable "lambda_name" {
   type        = string
   description = "Lambda name"
-  default     = "apigatewayv1-test"
+  default     = "apigatewayv1-test-smb-module"
 }
