@@ -131,15 +131,7 @@ module "backend_api_method" {
       integration_parameters = {}
     }
   }
-  method_response_params = {
-    "/" = {
-      status_code = "200"
-      response_parameters = {}
-      response_models = {
-        "application/json" = "Empty"
-      }
-    }
-  }
+  
   tags = local.tags
 }
 
@@ -171,6 +163,15 @@ module "ccv_backend_api_method" {
       # FIX: Must be explicitly included for the wrapper
       request_parameters     = {}
       integration_parameters = {}
+    }
+  }
+  method_response_params = {
+    "ccv" = {
+      status_code = "200"
+      response_parameters = {}
+      response_models = {
+        "application/json" = "Empty"
+      }
     }
   }
   tags = local.tags
