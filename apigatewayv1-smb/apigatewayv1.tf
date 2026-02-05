@@ -38,7 +38,7 @@ module "backend_api_resource" {
 
 # 2. Configure the Root Resource (/) with ANY method and Lambda Proxy Integration
 module "root_backend_api_method" {
-  depends_on  = [module.application_backend_lambda, module.backend_api]
+  depends_on  = [module.lambda_function, module.backend_api]
   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
   description = "API Gateway for Backend Application. REST API"
   # Flag to skip API creation/stage creation since it's done in module "backend_api"
