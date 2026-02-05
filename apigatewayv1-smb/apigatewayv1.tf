@@ -108,11 +108,11 @@ module "backend_api_method" {
 # 3. Add CORS (OPTIONS) Method on the Root Resource
 module "root_backend_api_cors_method" {
   depends_on = [module.backend_api]
-  source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=YOUR_BRANCH"
 
   create_api              = false
   create_child_resource   = false
-  create_method           = false  # <-- Change this to true to deploy
+  create_method           = true
   description             = "API Gateway for Backend Application. REST API"
   stage_name              = var.stage_name
   rest_api_id             = module.backend_api.apigatewayv1_api_id
@@ -120,30 +120,43 @@ module "root_backend_api_cors_method" {
 
   resource_paths = {
     "/" = {
-      resource_id   = data.aws_api_gateway_resource.backend_resource.id
-      create_method = true
-
+      resource_id             = data.aws_api_gateway_resource.backend_resource.id
+      create_method           = true
       lambda_arn              = null
       http_method             = "OPTIONS"
       integration_http_method = "ANY"
       type                    = "MOCK"
       authorization           = "NONE"
       add_invoke              = false
-
-      request_parameters     = {}
-      integration_parameters = {}  # <-- ADD THIS (you had it in comments as FIX)
+      request_parameters      = {}
+      integration_parameters  = {}
       
-      # CORS Headers 
       integration_response_configuration = {
         status_code = "200"
         response_parameters = {
-          "method.response.header.Access-Control-Allow-Headers" : "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
-          "method.response.header.Access-Control-Allow-Methods" : "'*'",
-          "method.response.header.Access-Control-Allow-Origin" : "'*'"
+          "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          "method.response.header.Access-Control-Allow-Methods" = "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'"
+          "method.response.header.Access-Control-Allow-Origin"  = "'*'"
         }
       }
     }
   }
+
+  # NEW: Add method response configuration
+  method_response_params = {
+    "/" = {
+      status_code = "200"
+      response_parameters = {
+        "method.response.header.Access-Control-Allow-Headers" = true
+        "method.response.header.Access-Control-Allow-Methods" = true
+        "method.response.header.Access-Control-Allow-Origin"  = true
+      }
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
+  }
+
   tags = local.tags
 }
  
