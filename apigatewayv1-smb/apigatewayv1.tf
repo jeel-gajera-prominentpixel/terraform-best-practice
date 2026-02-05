@@ -108,7 +108,7 @@ module "backend_api_method" {
 # 3. Add CORS (OPTIONS) Method on the Root Resource
 module "root_backend_api_cors_method" {
   depends_on = [module.backend_api]
-  source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=YOUR_BRANCH"
+  source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
 
   create_api              = false
   create_child_resource   = false
