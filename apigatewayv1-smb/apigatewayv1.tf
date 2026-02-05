@@ -67,8 +67,10 @@ module "root_backend_api_method" {
       request_parameters     = {}
       integration_parameters = {}
     }
-  
-   method_response_params = {
+
+  }
+
+  method_response_params = {
     "/" = {
       status_code = "200"
       response_parameters = {}
@@ -78,7 +80,6 @@ module "root_backend_api_method" {
     }
   }
 
-  }
   tags = local.tags
 }
 
