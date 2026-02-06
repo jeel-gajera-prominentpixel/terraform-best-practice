@@ -1,6 +1,14 @@
 variable "source_git" {
   type = string
-  default = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git"
+  default = "jeel-gajera-prominentpixel"
+}
+variable "repo_name" {
+  type = string
+  default = "ccaas-terraform-module.git"
+}
+variable "source_git" {
+  type = string
+  default = "jeel-gajera-prominentpixel"
 }
 
 variable "git_module_ref" {
