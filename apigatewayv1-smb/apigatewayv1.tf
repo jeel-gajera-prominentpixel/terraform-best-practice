@@ -91,6 +91,14 @@ module "backend_api_any_method" {
       # FIX: Must be explicitly included for the wrapper
       request_parameters     = {}
       integration_parameters = {}
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {
+          "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          "method.response.header.Access-Control-Allow-Methods" = "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'"
+          "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+        }
+      }
     }
     # "ccv" = {
     #   resource_id             = data.aws_api_gateway_resource.ccv_resource.id
@@ -194,6 +202,14 @@ module "backend_api_get_method" {
       authorizer_id           = null
       request_parameters      = {}
       integration_parameters  = {}
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {
+          "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          "method.response.header.Access-Control-Allow-Methods" = "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'"
+          "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+        }
+      }
     }
   }
   method_response_params = {
