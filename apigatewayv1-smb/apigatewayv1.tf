@@ -235,7 +235,7 @@ module "proxy_api_cors_method" {
 
   create_api              = false
   create_child_resource   = false
-  create_method           = true
+  create_method           = false
   description             = "API Gateway for Backend Application. REST API"
   stage_name              = var.stage_name
   rest_api_id             = module.backend_api.apigatewayv1_api_id
@@ -451,5 +451,27 @@ module "backend_ihc_api_get_method" {
       }
     }
   }
+  tags = local.tags
+}
+
+# 6. Trigger Deployment (LAST MODULE)
+module "backend_api_deployment" {
+  depends_on = [
+    module.backend_api_any_method,
+    module.backend_api_get_method,
+    module.backend_ihc_api_get_method,
+    module.proxy_api_cors_method
+  ]
+  source                 = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  description            = "Trigger deployment after all methods are created"
+  create_api             = false
+  create_child_resource  = false
+  create_method          = true  # <-- ONLY THIS MODULE DEPLOYS
+  rest_api_id            = module.backend_api.apigatewayv1_api_id
+  rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
+  stage_name             = var.stage_name
+  
+  resource_paths         = {}  # Empty - just triggering deployment
+  
   tags = local.tags
 }
