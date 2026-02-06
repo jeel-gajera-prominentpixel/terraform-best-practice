@@ -215,7 +215,11 @@ module "backend_api_get_method" {
   method_response_params = {
     "ihc" = {
       status_code = "200"
-      response_parameters = {}
+      response_parameters = {
+        "method.response.header.Access-Control-Allow-Headers" = true
+        "method.response.header.Access-Control-Allow-Methods" = true
+        "method.response.header.Access-Control-Allow-Origin"  = true
+      }
       response_models = {
         "application/json" = "Empty"
       }
