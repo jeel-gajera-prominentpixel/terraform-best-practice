@@ -73,7 +73,6 @@ module "backend_api_any_method" {
       add_invoke              = true
       authorization           = "NONE"
       authorizer_id           = null
-      # FIX: Must be explicitly included for the wrapper
       request_parameters     = {}
       integration_parameters = {}
     }
@@ -88,7 +87,6 @@ module "backend_api_any_method" {
       add_invoke              = true
       authorization           = "NONE"
       authorizer_id           = null
-      # FIX: Must be explicitly included for the wrapper
       request_parameters     = {}
       integration_parameters = {}
       integration_response_configuration = {
@@ -111,7 +109,6 @@ module "backend_api_any_method" {
       add_invoke              = true
       authorization           = "NONE"
       authorizer_id           = null
-      # FIX: Must be explicitly included for the wrapper
       request_parameters     = {}
       integration_parameters = {}
     }
@@ -126,7 +123,6 @@ module "backend_api_any_method" {
       add_invoke              = true
       authorization           = "NONE"
       authorizer_id           = null
-      # FIX: Must be explicitly included for the wrapper
       request_parameters     = {}
       integration_parameters = {}
     }
@@ -181,11 +177,9 @@ module "backend_api_get_method" {
   depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
   description = "API Gateway for Backend Application. REST API"
-  # Flag to skip API creation/stage creation since it's done in module "backend_api"
   create_api            = false
   create_child_resource = false
   create_method         = false # Re-deploy to include this method
-  # IDs from the created API
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
   stage_name = var.stage_name
@@ -254,7 +248,6 @@ module "proxy_api_cors_method" {
       request_parameters      = {}
       integration_parameters  = {}
       
-      # Integration response embedded in resource_paths
       integration_response_configuration = {
         status_code = "200"
         response_parameters = {
@@ -276,7 +269,6 @@ module "proxy_api_cors_method" {
       request_parameters      = {}
       integration_parameters  = {}
       
-      # Integration response embedded in resource_paths
       integration_response_configuration = {
         status_code = "200"
         response_parameters = {
@@ -298,7 +290,6 @@ module "proxy_api_cors_method" {
       request_parameters      = {}
       integration_parameters  = {}
       
-      # Integration response embedded in resource_paths
       integration_response_configuration = {
         status_code = "200"
         response_parameters = {
@@ -320,7 +311,6 @@ module "proxy_api_cors_method" {
       request_parameters      = {}
       integration_parameters  = {}
       
-      # Integration response embedded in resource_paths
       integration_response_configuration = {
         status_code = "200"
         response_parameters = {
@@ -332,7 +322,6 @@ module "proxy_api_cors_method" {
     }
   }
 
-  # Method response configuration (separate parameter)
   method_response_params = {
     "/" = {
       status_code = "200"
@@ -407,11 +396,9 @@ module "backend_ihc_api_get_method" {
   depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
   description = "API Gateway for Backend Application. REST API"
-  # Flag to skip API creation/stage creation since it's done in module "backend_api"
   create_api            = false
   create_child_resource = false
   create_method         = false # Re-deploy to include this method
-  # IDs from the created API
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
   stage_name = var.stage_name
