@@ -1,4 +1,4 @@
-# 1. Create the REST API and the Stage
+# 1. Create the REST API
 module "backend_api" {
   source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
   create_api    = true # <-- MUST BE UNCOMMENTED TO CREATE THE API
@@ -6,17 +6,14 @@ module "backend_api" {
   description   = "API Gateway for Backend Application. REST API"
   authorization = "NONE"
   types         = "REGIONAL"
-  # Stage and Deployment
   stage_name = var.stage_name
   # create_method = true # <-- MUST BE UNCOMMENTED TO CREATE THE DEPLOYMENT/STAGE
-  # Logging
   # enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
   resource_paths = {
     "/" = { 
       create_method           = false   
       }
   }
-  # Tags
   tags = local.tags
 }
 
@@ -46,9 +43,10 @@ module "backend_api_resource" {
 
 }
 
-# 2.1 Configure the Root Resource (/) with ANY method and Lambda Proxy Integration
-module "root_backend_api_any_method" {
-  depends_on  = [module.lambda_function, module.backend_api]
+
+# 2 Configure the Resource (/) with ANY method and Lambda Integration
+module "backend_api_any_method" {
+  depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
   description = "API Gateway for Backend Application. REST API"
   # Flag to skip API creation/stage creation since it's done in module "backend_api"
@@ -75,36 +73,6 @@ module "root_backend_api_any_method" {
       request_parameters     = {}
       integration_parameters = {}
     }
-
-  }
-
-  method_response_params = {
-    "/" = {
-      status_code = "200"
-      response_parameters = {}
-      response_models = {
-        "application/json" = "Empty"
-      }
-    }
-  }
-
-  tags = local.tags
-}
-
-# 2.2 Configure the Root Resource (/) with ANY method and Lambda Proxy Integration
-module "backend_api_any_method" {
-  depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
-  source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
-  description = "API Gateway for Backend Application. REST API"
-  # Flag to skip API creation/stage creation since it's done in module "backend_api"
-  create_api            = false
-  create_child_resource = false
-  create_method         = false # Re-deploy to include this method
-  # IDs from the created API
-  rest_api_id            = module.backend_api.apigatewayv1_api_id
-  rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
-  stage_name = var.stage_name
-  resource_paths = {
     "{proxy+}" = {
       resource_id             = data.aws_api_gateway_resource.chat_proxy_resource.id
       create_method           = true
@@ -152,6 +120,24 @@ module "backend_api_any_method" {
     }
   }
   method_response_params = {
+     "/" = {
+      status_code = "200"
+      response_parameters = {}
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
+    "{proxy+}" = {
+      status_code = "200"
+      response_parameters = {
+        "method.response.header.Access-Control-Allow-Headers" = true
+        "method.response.header.Access-Control-Allow-Methods" = true
+        "method.response.header.Access-Control-Allow-Origin"  = true
+      }
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
     "ccv" = {
       status_code = "200"
       response_parameters = {
@@ -178,15 +164,15 @@ module "backend_api_any_method" {
   tags = local.tags
 }
 
-
-# 3.1 Add CORS (OPTIONS) Method on the Root Resource
-module "root_backend_api_cors_method" {
+ 
+# 3 Add CORS (OPTIONS) Method on the Resource
+module "proxy_api_cors_method" {
   depends_on = [module.backend_api]
   source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
 
   create_api              = false
   create_child_resource   = false
-  create_method           = false
+  create_method           = true
   description             = "API Gateway for Backend Application. REST API"
   stage_name              = var.stage_name
   rest_api_id             = module.backend_api.apigatewayv1_api_id
@@ -215,40 +201,6 @@ module "root_backend_api_cors_method" {
         }
       }
     }
-  }
-
-  # Method response configuration (separate parameter)
-  method_response_params = {
-    "/" = {
-      status_code = "200"
-      response_parameters = {
-        "method.response.header.Access-Control-Allow-Headers" = true
-        "method.response.header.Access-Control-Allow-Methods" = true
-        "method.response.header.Access-Control-Allow-Origin"  = true
-      }
-      response_models = {
-        "application/json" = "Empty"
-      }
-    }
-  }
-
-  tags = local.tags
-}
- 
-# 3.2 Add CORS (OPTIONS) Method on the proxy Resource
-module "proxy_api_cors_method" {
-  depends_on = [module.backend_api]
-  source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
-
-  create_api              = false
-  create_child_resource   = false
-  create_method           = true
-  description             = "API Gateway for Backend Application. REST API"
-  stage_name              = var.stage_name
-  rest_api_id             = module.backend_api.apigatewayv1_api_id
-  rest_api_execution_arn  = module.backend_api.apigatewayv1_api_execution_arn
-
-  resource_paths = {
     "{proxy+}" = {
       resource_id             = data.aws_api_gateway_resource.chat_proxy_resource.id
       create_method           = true
@@ -319,6 +271,17 @@ module "proxy_api_cors_method" {
 
   # Method response configuration (separate parameter)
   method_response_params = {
+    "/" = {
+      status_code = "200"
+      response_parameters = {
+        "method.response.header.Access-Control-Allow-Headers" = true
+        "method.response.header.Access-Control-Allow-Methods" = true
+        "method.response.header.Access-Control-Allow-Origin"  = true
+      }
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
     "{proxy+}" = {
       status_code = "200"
       response_parameters = {
