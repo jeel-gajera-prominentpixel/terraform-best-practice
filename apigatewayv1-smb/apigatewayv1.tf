@@ -271,6 +271,28 @@ module "proxy_api_cors_method" {
         }
       }
     }
+    "ccv" = {
+      resource_id             = data.aws_api_gateway_resource.ceo_resource.id
+      create_method           = true
+      lambda_arn              = null
+      http_method             = "OPTIONS"
+      integration_http_method = "ANY"
+      type                    = "MOCK"
+      authorization           = "NONE"
+      add_invoke              = false
+      request_parameters      = {}
+      integration_parameters  = {}
+      
+      # Integration response embedded in resource_paths
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {
+          "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          "method.response.header.Access-Control-Allow-Methods" = "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'"
+          "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+        }
+      }
+    }
     "ceo" = {
       resource_id             = data.aws_api_gateway_resource.ceo_resource.id
       create_method           = true
