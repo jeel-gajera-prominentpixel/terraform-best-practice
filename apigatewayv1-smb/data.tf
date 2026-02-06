@@ -25,3 +25,9 @@ data "aws_api_gateway_resource" "ceo_resource" {
   path        = "/ceo"
   depends_on  = [module.backend_api_resource]
 }
+
+data "aws_api_gateway_resource" "ihc_resource" {
+  rest_api_id = module.backend_api.apigatewayv1_api_id
+  path        = "/ihc"
+  depends_on  = [module.backend_api_resource]
+}
