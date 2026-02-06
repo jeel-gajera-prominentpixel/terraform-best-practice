@@ -176,7 +176,7 @@ module "backend_api_any_method" {
   tags = local.tags
 }
 
-# 3 Configure the Resource (/) with ANY method and Lambda Integration
+# 3 Configure the Resource (/) with GET method and Lambda Integration
 module "backend_api_get_method" {
   depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
   source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
@@ -380,5 +380,76 @@ module "proxy_api_cors_method" {
     }
   }
 
+  tags = local.tags
+}
+
+# 5 Configure the Resource (/api) with GET method and Lambda Integration
+
+module "backend_ihc_api_resource" {
+  source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  description           = "API Gateway for Backend Application. REST API"
+  create_api            = false
+  rest_api_id           = module.backend_api.apigatewayv1_api_id
+  create_child_resource = true  
+  stage_name = var.stage_name
+
+  resource_paths = {
+    "api" = {
+      create_method = false
+      parent_id     = module.backend_api_resource.child_resource_ids["ihc"]
+    }
+  }
+  tags = local.tags
+
+}
+
+module "backend_ihc_api_get_method" {
+  depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
+  source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  description = "API Gateway for Backend Application. REST API"
+  # Flag to skip API creation/stage creation since it's done in module "backend_api"
+  create_api            = false
+  create_child_resource = false
+  create_method         = false # Re-deploy to include this method
+  # IDs from the created API
+  rest_api_id            = module.backend_api.apigatewayv1_api_id
+  rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
+  stage_name = var.stage_name
+  resource_paths = {
+    "api" = {
+      resource_id             = module.backend_ihc_api_resource.child_resource_ids["api"]
+      create_method           = true
+      lambda_arn              = module.lambda_function.lambda_function_arn
+      http_method             = "GET"
+      integration_http_method = "POST"
+      type                    = "AWS_PROXY"
+      authorization           = "NONE"
+      add_invoke              = true
+      authorizer_id           = null
+      request_parameters      = {}
+      integration_parameters  = {}
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {
+          "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          "method.response.header.Access-Control-Allow-Methods" = "'GET'"
+          "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+        }
+      }
+    }
+  }
+  method_response_params = {
+    "api" = {
+      status_code = "200"
+      response_parameters = {
+        "method.response.header.Access-Control-Allow-Headers" = true
+        "method.response.header.Access-Control-Allow-Methods" = true
+        "method.response.header.Access-Control-Allow-Origin"  = true
+      }
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
+  }
   tags = local.tags
 }
