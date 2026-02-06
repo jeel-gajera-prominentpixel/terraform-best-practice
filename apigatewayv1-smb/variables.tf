@@ -1,21 +1,3 @@
-variable "source_git" {
-  type = string
-  default = "jeel-gajera-prominentpixel"
-}
-variable "repo_name" {
-  type = string
-  default = "ccaas-terraform-module.git"
-}
-variable "source_git" {
-  type = string
-  default = "jeel-gajera-prominentpixel"
-}
-
-variable "git_module_ref" {
-  type = string
-  default = "develop"
-}
-
 variable "region" {
   type        = string
   description = "AWS Region"
