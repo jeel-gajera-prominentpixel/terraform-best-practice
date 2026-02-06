@@ -242,7 +242,7 @@ module "proxy_api_cors_method" {
 
   create_api              = false
   create_child_resource   = false
-  create_method           = false
+  create_method           = true
   description             = "API Gateway for Backend Application. REST API"
   stage_name              = var.stage_name
   rest_api_id             = module.backend_api.apigatewayv1_api_id
@@ -309,6 +309,17 @@ module "proxy_api_cors_method" {
       }
     }
     "ceo" = {
+      status_code = "200"
+      response_parameters = {
+        "method.response.header.Access-Control-Allow-Headers" = true
+        "method.response.header.Access-Control-Allow-Methods" = true
+        "method.response.header.Access-Control-Allow-Origin"  = true
+      }
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
+    "ccv" = {
       status_code = "200"
       response_parameters = {
         "method.response.header.Access-Control-Allow-Headers" = true
