@@ -1,6 +1,6 @@
 # 1. Create the REST API
 module "backend_api" {
-  source = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
   create_api    = true # <-- MUST BE UNCOMMENTED TO CREATE THE API
   name          = "jg-example-apiv1-rest-using-smb-module"
   description   = "API Gateway for Backend Application. REST API"
@@ -18,7 +18,7 @@ module "backend_api" {
 }
 
 module "backend_api_resource" {
-  source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source                = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
   description           = "API Gateway for Backend Application. REST API"
   create_api            = false
   rest_api_id           = module.backend_api.apigatewayv1_api_id
@@ -51,7 +51,7 @@ module "backend_api_resource" {
 # 2 Configure the Resource (/) with ANY method and Lambda Integration
 module "backend_api_any_method" {
   depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
-  source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source      = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
   description = "API Gateway for Backend Application. REST API"
   # Flag to skip API creation/stage creation since it's done in module "backend_api"
   create_api            = false
@@ -175,7 +175,7 @@ module "backend_api_any_method" {
 # 3 Configure the Resource (/) with GET method and Lambda Integration
 module "backend_api_get_method" {
   depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
-  source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source      = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
   description = "API Gateway for Backend Application. REST API"
   create_api            = false
   create_child_resource = false
@@ -225,7 +225,7 @@ module "backend_api_get_method" {
 # 4 Add CORS (OPTIONS) Method on the Resource
 module "proxy_api_cors_method" {
   depends_on = [module.backend_api]
-  source     = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source     = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
 
   create_api              = false
   create_child_resource   = false
@@ -375,7 +375,7 @@ module "proxy_api_cors_method" {
 # 5 Configure the Resource (/api) with GET method and Lambda Integration
 
 module "backend_ihc_api_resource" {
-  source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source                = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
   description           = "API Gateway for Backend Application. REST API"
   create_api            = false
   rest_api_id           = module.backend_api.apigatewayv1_api_id
@@ -394,7 +394,7 @@ module "backend_ihc_api_resource" {
 
 module "backend_ihc_api_get_method" {
   depends_on  = [module.lambda_function,module.backend_api_resource, module.backend_api]
-  source      = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source      = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
   description = "API Gateway for Backend Application. REST API"
   create_api            = false
   create_child_resource = false
@@ -449,7 +449,7 @@ module "backend_api_deployment" {
     module.backend_ihc_api_get_method,
     module.proxy_api_cors_method
   ]
-  source                 = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  source                 = "${var.source_git}//apigwv1-wrapper?ref=${var.git_module_ref}"
   description            = "Trigger deployment after all methods are created"
   create_api             = false
   create_child_resource  = false

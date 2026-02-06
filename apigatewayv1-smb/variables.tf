@@ -1,3 +1,12 @@
+variable "source_git" {
+  type = string
+  default = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git"
+}
+
+variable "git_module_ref" {
+  type = string
+  default = "develop"
+}
 
 variable "region" {
   type        = string
