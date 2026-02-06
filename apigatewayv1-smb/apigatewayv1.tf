@@ -17,35 +17,35 @@ module "backend_api" {
   tags = local.tags
 }
 
-# module "backend_api_resource" {
-#   source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
-#   description           = "API Gateway for Backend Application. REST API"
-#   create_api            = false
-#   rest_api_id           = module.backend_api.apigatewayv1_api_id
-#   create_child_resource = true  
-#   stage_name = var.stage_name
+module "backend_api_resource" {
+  source                = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//apigwv1-wrapper?ref=develop"
+  description           = "API Gateway for Backend Application. REST API"
+  create_api            = false
+  rest_api_id           = module.backend_api.apigatewayv1_api_id
+  create_child_resource = true  
+  stage_name = var.stage_name
 
-#   resource_paths = {
-#     "{proxy+}" = {
-#       create_method = false
-#       parent_id     = data.aws_api_gateway_resource.backend_resource.id
-#     }
-#     "ccv" = {
-#       create_method = false
-#       parent_id     = data.aws_api_gateway_resource.backend_resource.id
-#     }
-#     "ceo" = {
-#       create_method = false
-#       parent_id     = data.aws_api_gateway_resource.backend_resource.id
-#     }
-#     # "ihc" = {
-#     #   create_method = false
-#     #   parent_id     = data.aws_api_gateway_resource.backend_resource.id
-#     # }
-#   }
-#   tags = local.tags
+  resource_paths = {
+    "{proxy+}" = {
+      create_method = false
+      parent_id     = module.backend_api.apigatewayv1_root_resource_id
+    }
+    # "ccv" = {
+    #   create_method = false
+    #   parent_id     = data.aws_api_gateway_resource.backend_resource.id
+    # }
+    # "ceo" = {
+    #   create_method = false
+    #   parent_id     = data.aws_api_gateway_resource.backend_resource.id
+    # }
+    # "ihc" = {
+    #   create_method = false
+    #   parent_id     = data.aws_api_gateway_resource.backend_resource.id
+    # }
+  }
+  tags = local.tags
 
-# }
+}
 
 
 # 2 Configure the Resource (/) with ANY method and Lambda Integration
