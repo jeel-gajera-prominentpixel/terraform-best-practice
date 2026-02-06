@@ -19,3 +19,9 @@ data "aws_api_gateway_resource" "ccv_resource" {
   path        = "/ccv"
   depends_on  = [module.backend_api_resource]
 }
+
+data "aws_api_gateway_resource" "ceo_resource" {
+  rest_api_id = module.backend_api.apigatewayv1_api_id
+  path        = "/ceo"
+  depends_on  = [module.backend_api_resource]
+}

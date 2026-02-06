@@ -33,6 +33,10 @@ module "backend_api_resource" {
       create_method = false
       parent_id     = data.aws_api_gateway_resource.backend_resource.id
     }
+    "ceo" = {
+      create_method = false
+      parent_id     = data.aws_api_gateway_resource.backend_resource.id
+    }
   }
   tags = local.tags
 
@@ -130,8 +134,57 @@ module "backend_api_method" {
       request_parameters     = {}
       integration_parameters = {}
     }
+    "ceo" = {
+      resource_id             = data.aws_api_gateway_resource.ceo_resource.id
+      create_method           = true
+      lambda_arn              = module.lambda_function.lambda_function_arn
+      http_method             = "ANY"
+      integration_http_method = "POST"
+      type                    = "AWS_PROXY"
+      authorization           = "NONE"
+      add_invoke              = true
+      authorization           = "NONE"
+      authorizer_id           = null
+      # FIX: Must be explicitly included for the wrapper
+      request_parameters     = {}
+      integration_parameters = {}
+    }
+    "ceo" = {
+      resource_id             = data.aws_api_gateway_resource.ceo_resource.id
+      create_method           = true
+      lambda_arn              = null
+      http_method             = "OPTIONS"
+      integration_http_method = "ANY"
+      type                    = "MOCK"
+      authorization           = "NONE"
+      add_invoke              = false
+      request_parameters      = {}
+      integration_parameters  = {}
+      
+      # Integration response embedded in resource_paths
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {
+          "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          "method.response.header.Access-Control-Allow-Methods" = "'DELETE,GET,HEAD,OPTIONS,PATCH,POST,PUT'"
+          "method.response.header.Access-Control-Allow-Origin"  = "'*'"
+        }
+      }
+    }
   }
-  
+  method_response_params = {
+    "ceo" = {
+      status_code = "200"
+      response_parameters = {
+        "method.response.header.Access-Control-Allow-Headers" = true
+        "method.response.header.Access-Control-Allow-Methods" = true
+        "method.response.header.Access-Control-Allow-Origin"  = true
+      }
+      response_models = {
+        "application/json" = "Empty"
+      }
+    }
+  }
   tags = local.tags
 }
 
