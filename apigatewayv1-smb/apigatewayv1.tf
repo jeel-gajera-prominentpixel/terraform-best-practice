@@ -224,7 +224,7 @@ module "proxy_api_cors_method" {
       }
     }
     "ccv" = {
-      resource_id             = data.aws_api_gateway_resource.ceo_resource.id
+      resource_id             = data.aws_api_gateway_resource.ccv_resource.id
       create_method           = true
       lambda_arn              = null
       http_method             = "OPTIONS"
