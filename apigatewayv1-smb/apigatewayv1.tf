@@ -75,6 +75,10 @@ module "backend_api_any_method" {
       authorizer_id           = null
       request_parameters     = {}
       integration_parameters = {}
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {}
+      }
     }
     "{proxy+}" = {
       resource_id             = module.backend_api_resource.child_resource_ids["{proxy+}"]
@@ -111,6 +115,10 @@ module "backend_api_any_method" {
       authorizer_id           = null
       request_parameters     = {}
       integration_parameters = {}
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {}
+      }
     }
     "ceo" = {
       resource_id             = module.backend_api_resource.child_resource_ids["ceo"]
@@ -125,6 +133,10 @@ module "backend_api_any_method" {
       authorizer_id           = null
       request_parameters     = {}
       integration_parameters = {}
+      integration_response_configuration = {
+        status_code = "200"
+        response_parameters = {}
+      }
     }
   }
   method_response_params = {
