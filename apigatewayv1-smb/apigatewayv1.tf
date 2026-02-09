@@ -253,7 +253,6 @@ module "proxy_api_cors_method" {
       create_method           = true
       lambda_arn              = null
       http_method             = "OPTIONS"
-      integration_http_method = "ANY"
       type                    = "MOCK"
       authorization           = "NONE"
       add_invoke              = false
@@ -274,7 +273,6 @@ module "proxy_api_cors_method" {
       create_method           = true
       lambda_arn              = null
       http_method             = "OPTIONS"
-      integration_http_method = "ANY"
       type                    = "MOCK"
       authorization           = "NONE"
       add_invoke              = false
@@ -295,7 +293,6 @@ module "proxy_api_cors_method" {
       create_method           = true
       lambda_arn              = null
       http_method             = "OPTIONS"
-      integration_http_method = "ANY"
       type                    = "MOCK"
       authorization           = "NONE"
       add_invoke              = false
@@ -316,7 +313,6 @@ module "proxy_api_cors_method" {
       create_method           = true
       lambda_arn              = null
       http_method             = "OPTIONS"
-      integration_http_method = "ANY"
       type                    = "MOCK"
       authorization           = "NONE"
       add_invoke              = false
