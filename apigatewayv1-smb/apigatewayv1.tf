@@ -8,7 +8,7 @@ module "backend_api" {
   types         = "REGIONAL"
   stage_name = var.stage_name
   # create_method = true # <-- MUST BE UNCOMMENTED TO CREATE THE DEPLOYMENT/STAGE
-  enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
+  # enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
   resource_paths = {
     "/" = { 
       create_method           = false   
@@ -462,6 +462,7 @@ module "backend_api_deployment" {
   create_api             = false
   create_child_resource  = false
   create_method          = true  # <-- ONLY THIS MODULE DEPLOYS
+  enable_logs = true # <-- MUST BE UNCOMMENTED TO ENABLE LOGS
   rest_api_id            = module.backend_api.apigatewayv1_api_id
   rest_api_execution_arn = module.backend_api.apigatewayv1_api_execution_arn
   stage_name             = var.stage_name
