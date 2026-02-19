@@ -23,9 +23,10 @@ module "connect_config_dynamodb" {
   }]
   replica_regions = var.is_primary ? [
     {
-      region_name            = "us-west-2"
-      propagate_tags         = true
-      point_in_time_recovery = true
+      region_name                   = "us-west-2"
+      propagate_tags                = true
+      point_in_time_recovery        = true
+      deletion_protection_enabled   = true
     }
   ] : []
   point_in_time_recovery_enabled        = true
