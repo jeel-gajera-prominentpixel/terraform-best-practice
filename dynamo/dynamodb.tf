@@ -21,14 +21,13 @@ module "connect_config_dynamodb" {
     name = "id"
     type = "S"
   }]
-  # replica_regions = var.is_primary ? [
-  #   {
-  #     region_name                   = "us-west-2"
-  #     propagate_tags                = true
-  #     point_in_time_recovery        = true
-  #     deletion_protection_enabled   = false
-  #   }
-  # ] : []
+  replica_regions = var.is_primary ? [
+    {
+      region_name                   = "us-west-2"
+      propagate_tags                = true
+      point_in_time_recovery        = true
+    }
+  ] : []
   point_in_time_recovery_enabled        = true
   point_in_time_recovery_period_in_days = 7
   ttl_attribute_name                    = null
