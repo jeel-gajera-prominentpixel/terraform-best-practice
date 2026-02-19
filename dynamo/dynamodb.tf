@@ -26,7 +26,7 @@ module "connect_config_dynamodb" {
       region_name                   = "us-west-2"
       propagate_tags                = true
       point_in_time_recovery        = true
-      deletion_protection_enabled   = false
+      deletion_protection_enabled   = true
     }
   ] : []
   point_in_time_recovery_enabled        = true
