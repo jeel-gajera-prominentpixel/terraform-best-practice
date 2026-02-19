@@ -2,7 +2,7 @@
 module "connect_config_dynamodb" {
   create_table                       = var.is_primary ? true : false
   source                             = "git::https://github.com/jeel-gajera-prominentpixel/ccaas-terraform-module.git//terraform-aws-dynamodb-table-wrapper?ref=develop"
-  name                               = format("%s-dydb-test-replication-protection-%s-%s", var.company_prefix, local.region_prefix, var.env)
+  name                               = format("%s-dydb-test-replication-protection-%s-%s", var.prefix_company, local.region_prefix, var.env)
   billing_mode                       = "PAY_PER_REQUEST"
   deletion_protection_enabled        = true
   hash_key                           = "id"
