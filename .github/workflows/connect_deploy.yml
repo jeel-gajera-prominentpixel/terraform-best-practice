@@ -1,0 +1,38 @@
+name: API Gateway V1 deploy using SMB Module
+
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Choose action: plan, plan-apply, destroy'
+        required: true
+        default: 'plan'
+        type: choice
+        options:
+          - plan
+          - plan-apply
+          - destroy
+      deploy_to_usw2:
+        description: 'Deploy to us-west-2 region'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-use1:
+    name: Terraform-${{ inputs.action }}
+    uses: jeel-gajera-prominentpixel/shared-pipeline/.github/workflows/shared_infra_deploy.yml@main
+    with:
+      WORKING_DIRECTORY: connect_resources
+      ENVIRONMENTS_CONFIG_DIR: "../environment/connect_resources/us-east-1/dev/input.tfvars"
+      BACKEND_CONFIG_DIR: "../environment/connect_resources/us-east-1/dev/backend.tfvars"
+      AWS_REGION: us-east-1
+      action: ${{ inputs.action }}
+    secrets: 
+      SHARED_DEPLOYMENT_ROLE: ${{secrets.SHARED_DEPLOYMENT_ROLE}}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
