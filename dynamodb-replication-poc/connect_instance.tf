@@ -7,7 +7,7 @@ module "amazon_connect" {
   create_instance                   = false
   instance_identity_management_type = "SAML"
   multi_party_conference_enabled    = false
-  instance_id                       = data.aws_connect_instance[0].amazon_connect.id
+  instance_id                       = data.aws_connect_instance.amazon_connect[0].id
   queues                            = { for k, v in local.queues : k => v if var.is_primary }
   # quick_connects                    = { for k, v in local.quick_connects : k => v if var.is_primary }
   tags                              = local.tags
