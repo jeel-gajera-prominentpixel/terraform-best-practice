@@ -1,4 +1,4 @@
-name: API Gateway V1 deploy using SMB Module
+name: connect-deploy
 
 
 on:
